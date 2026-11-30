@@ -59,10 +59,10 @@ fix: stop scalar exemption from leaking into arrays
 
 ## Red Flags
 
-| Thought | Reality |
-| --- | --- |
-| "This needs a body to explain it" | The subject is the whole message. A change needing paragraphs is usually several commits. |
-| "I'll use `feat` — it's new code" | `feat` publishes a minor version. Ask what the change does for a user, not how much code it touched. |
-| "These edits are all one task" | One task is not one concern. Split by concern. |
-| "The hook is wrong, I'll skip it" | `--no-verify` hides a failure that lands on someone else. Fix the code. |
-| "I'll add a trailer for attribution" | No trailers. The line is the message. |
+| Thought                              | Reality                                                                                              |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| "This needs a body to explain it"    | The subject is the whole message. A change needing paragraphs is usually several commits.            |
+| "I'll use `feat` — it's new code"    | `feat` publishes a minor version. Ask what the change does for a user, not how much code it touched. |
+| "These edits are all one task"       | One task is not one concern. Split by concern.                                                       |
+| "The hook is wrong, I'll skip it"    | `--no-verify` hides a failure that lands on someone else. Fix the code.                              |
+| "I'll add a trailer for attribution" | No trailers. The line is the message.                                                                |
