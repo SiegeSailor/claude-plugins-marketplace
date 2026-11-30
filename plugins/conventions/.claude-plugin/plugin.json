@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Write Conventional Commits messages: one line, no body, no trailers, one concern per commit.",
   "author": {
-    "name": "Jin Yu (Ken) Zhang",
+    "name": "Jin Yu Zhang",
     "url": "https://github.com/SiegeSailor"
   },
   "homepage": "https://github.com/SiegeSailor/claude-plugins-marketplace",
