@@ -1,7 +1,7 @@
 {
   "name": "siegesailor",
   "owner": {
-    "name": "Jin Yu (Ken) Zhang",
+    "name": "Jin Yu Zhang",
     "email": "siegesailor@gmail.com"
   },
   "metadata": {
@@ -14,7 +14,7 @@
       "description": "Write Conventional Commits messages: one line, no body, no trailers, one concern per commit.",
       "version": "1.0.0",
       "author": {
-        "name": "Jin Yu (Ken) Zhang"
+        "name": "Jin Yu Zhang"
       },
       "repository": "https://github.com/SiegeSailor/claude-plugins-marketplace",
       "license": "MIT",
