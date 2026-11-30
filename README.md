@@ -4,37 +4,45 @@ Personal [Claude Code](https://claude.com/claude-code) plugins, published as a m
 
 ## Install
 
+Add the marketplace to make every plugin in [Plugins](#plugins) available, then install a plugin to enable its skills in the session:
+
 ```shell
 /plugin marketplace add SiegeSailor/claude-plugins-marketplace
 /plugin install conventions@siegesailor
 ```
 
-Adding the marketplace makes every plugin below available; installing one enables its skills in the session.
-
 ## Plugins
 
-| Plugin                                  | Provides                                                                                                                  |
-| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| [`conventions`](./plugins/conventions/) | `commit`: one-line Conventional Commits messages, with the type-to-release table and scopes read from the host repository |
+Each plugin lives in its own folder under `plugins/`:
 
-## Layout
+- [`conventions`](./plugins/conventions/): Follow shared conventions for best practices in a human-readable way
 
-```text
-.claude-plugin/marketplace.json     the marketplace, listing every plugin below
-plugins/<name>/
-  .claude-plugin/plugin.json        the plugin's own manifest
-  skills/<name>/SKILL.md            the skill Claude loads
+## File Structure
+
+The marketplace and the plugins it serves live in the same repository, because `.claude-plugin/marketplace.json` lists each plugin by a relative `source` path:
+
+```plaintext
+└── 📁 claude-plugins-marketplace
+    └── 📁 .claude-plugin
+        ├── marketplace.json
+    └── 📁 plugins
+        └── 📁 [plugin]
+            └── 📁 .claude-plugin
+                ├── plugin.json
+            └── 📁 skills
+                └── 📁 [skill]
+                    └── SKILL.md
 ```
-
-A plugin is listed in `marketplace.json` by a relative `source` path, so the marketplace and the plugins it serves live in this one repository.
 
 ## Adding a Plugin
 
-1. Create `plugins/<name>/.claude-plugin/plugin.json` with `name`, `version`, and `description`.
-2. Add its skills under `plugins/<name>/skills/<skill>/SKILL.md`, each with `name` and `description` front matter — the description states **when** to use the skill, not what it does.
-3. Add an entry to `.claude-plugin/marketplace.json` with `"source": "./plugins/<name>"`.
-4. Record it in the table above.
+Name the plugin and its skills by the patterns in [Naming Claude Files](./plugins/conventions/skills/document/SKILL.md#naming-claude-files), then follow these steps:
+
+1. Create `plugins/[plugin]/.claude-plugin/plugin.json` with `name`, `version`, and `description`
+2. Add each skill as `plugins/[plugin]/skills/[skill]/SKILL.md` with `name` and `description` front matter, where the description states **when** to use the skill, not what it does
+3. Add an entry to `.claude-plugin/marketplace.json` with `"source": "./plugins/[plugin]"`
+4. Record it in [Plugins](#plugins)
 
 ## License
 
-[MIT](./LICENSE.md)
+This repository is released under the [MIT](./LICENSE.md) license.
