@@ -11,14 +11,21 @@
     {
       "name": "conventions",
       "source": "./plugins/conventions",
-      "description": "Write Conventional Commits messages: one line, no body, no trailers, one concern per commit.",
-      "version": "1.0.0",
+      "description": "Follow shared conventions for best practices in a human-readable way.",
+      "version": "1.1.0",
       "author": {
         "name": "Jin Yu Zhang"
       },
       "repository": "https://github.com/SiegeSailor/claude-plugins-marketplace",
       "license": "MIT",
-      "keywords": ["git", "commit", "conventional-commits", "semantic-release"],
+      "keywords": [
+        "git",
+        "commit",
+        "conventional-commits",
+        "semantic-release",
+        "documentation",
+        "markdown"
+      ],
       "category": "productivity"
     }
   ]
