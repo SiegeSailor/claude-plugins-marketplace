@@ -3,7 +3,7 @@ name: commit
 description: Use whenever committing, amending, squashing, or drafting a commit message in any repository.
 ---
 
-# Conventional Commit
+# Commit
 
 A commit message is one [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) line and nothing else:
 
