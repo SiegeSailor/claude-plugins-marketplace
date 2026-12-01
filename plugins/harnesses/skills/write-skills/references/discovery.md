@@ -1,19 +1,23 @@
 # Writing SKILL.md for Discovery
 
-Part of harnesses:write-skills: the SKILL.md template and how to name,
-describe and size a skill so agents find it and read it.
+Part of harnesses:write-skills: the SKILL.md template and how to name, describe and size a skill so agents find it and read it.
 
 ## SKILL.md Structure
 
+A SKILL.md starts with YAML frontmatter, followed by a body built from the template below.
+
 **Frontmatter (YAML):**
-- Two required fields: `name` and `description` (see [agentskills.io/specification](https://agentskills.io/specification) for all supported fields)
+
+- 2 required fields: `name` and `description` (see [agentskills.io/specification](https://agentskills.io/specification) for all supported fields)
 - Max 1024 characters total
 - `name`: Use letters, numbers, and hyphens only (no parentheses, special chars)
 - `description`: Third-person, describes ONLY when to use (NOT what it does)
   - Start with "Use when..." to focus on triggering conditions
   - Include specific symptoms, situations, and contexts
-  - **NEVER summarize the skill's process or workflow** (see Skill Discovery Optimization below for why)
+  - **NEVER summarize the skill's process or workflow** (see [Skill Discovery Optimization](#skill-discovery-optimization-sdo) for why)
   - Keep under 500 characters if possible
+
+**Template:**
 
 ```markdown
 ---
@@ -24,31 +28,37 @@ description: Use when [specific triggering conditions and symptoms]
 # Skill Name
 
 ## Overview
+
 What is this? Core principle in 1-2 sentences.
 
 ## When to Use
+
 [Small inline flowchart IF decision non-obvious]
 
 Bullet list with SYMPTOMS and use cases
 When NOT to use
 
 ## Core Pattern (for techniques/patterns)
+
 Before/after code comparison
 
 ## Quick Reference
+
 Table or bullets for scanning common operations
 
 ## Implementation
+
 Inline code for simple patterns
 Link to file for heavy reference or reusable tools
 
 ## Common Mistakes
+
 What goes wrong + fixes
 
 ## Real-World Impact (optional)
+
 Concrete results
 ```
-
 
 ## Skill Discovery Optimization (SDO)
 
@@ -64,11 +74,11 @@ Concrete results
 
 The description should ONLY describe triggering conditions. Do NOT summarize the skill's process or workflow in the description.
 
-**Why this matters:** Testing revealed that when a description summarizes the skill's workflow, an agent may follow the description instead of reading the full skill content. A description saying "code review between tasks" caused an agent to do ONE review, even though the skill's flowchart clearly showed TWO reviews (spec compliance then code quality).
+**Why this matters:** Testing revealed that when a description summarizes the skill's workflow, an agent may follow the description instead of reading the full skill content. A description saying "code review between tasks" caused an agent to do ONE review, even though the skill's flowchart clearly showed 2 reviews (spec compliance then code quality).
 
-When the description was changed to just "Use when executing implementation plans with independent tasks" (no workflow summary), the agent correctly read the flowchart and followed the two-stage review process.
+When the description was changed to just "Use when executing implementation plans with independent tasks" (no workflow summary), the agent correctly read the flowchart and followed the 2-stage review process.
 
-**The trap:** Descriptions that summarize workflow create a shortcut agents will take. The skill body becomes documentation agents skip.
+**The trap:** Descriptions that summarize workflow create a shortcut agents will take. The skill body becomes documentation agents skip:
 
 ```yaml
 # ❌ BAD: Summarizes workflow - agents may follow this instead of reading skill
@@ -85,12 +95,15 @@ description: Use when implementing any feature or bugfix, before writing impleme
 ```
 
 **Content:**
+
 - Use concrete triggers, symptoms, and situations that signal this skill applies
-- Describe the *problem* (race conditions, inconsistent behavior) not *language-specific symptoms* (setTimeout, sleep)
+- Describe the _problem_ (race conditions, inconsistent behavior) not _language-specific symptoms_ (setTimeout, sleep)
 - Keep triggers technology-agnostic unless the skill itself is technology-specific
 - If skill is technology-specific, make that explicit in the trigger
 - Write in third person (injected into system prompt)
 - **NEVER summarize the skill's process or workflow**
+
+**Examples:**
 
 ```yaml
 # ❌ BAD: Too abstract, vague, doesn't include when to use
@@ -112,14 +125,20 @@ description: Use when using React Router and handling authentication redirects
 ### 2. Keyword Coverage
 
 Use words an agent would search for:
-- Error messages: "Hook timed out", "ENOTEMPTY", "race condition"
-- Symptoms: "flaky", "hanging", "zombie", "pollution"
-- Synonyms: "timeout/hang/freeze", "cleanup/teardown/afterEach"
-- Tools: Actual commands, library names, file types
+
+| Keyword Type   | Examples                                            |
+| -------------- | --------------------------------------------------- |
+| Error messages | "Hook timed out", "ENOTEMPTY", "race condition"     |
+| Symptoms       | "flaky", "hanging", "zombie", "pollution"           |
+| Synonyms       | "timeout/hang/freeze", "cleanup/teardown/afterEach" |
+| Tools          | Actual commands, library names, file types          |
 
 ### 3. Descriptive Naming
 
-**Use active voice, verb-first:**
+Name the skill by the action it teaches.
+
+**Use Active Voice, Verb-First:**
+
 - ✅ `creating-skills` not `skill-creation`
 - ✅ `condition-based-waiting` not `async-test-helpers`
 
@@ -127,15 +146,19 @@ Use words an agent would search for:
 
 **Problem:** getting-started and frequently-referenced skills load into EVERY conversation. Every token counts.
 
-**Target word counts:**
-- getting-started workflows: <150 words each
-- Frequently-loaded skills: <200 words total
-- Other skills: <500 words (still be concise)
+**Target Word Counts:**
+
+| Skill Type                | Target                        |
+| ------------------------- | ----------------------------- |
+| Frequently-loaded skills  | <200 words total              |
+| getting-started workflows | <150 words each               |
+| Other skills              | <500 words (still be concise) |
 
 **Techniques:**
 
-**Move details to tool help:**
-```bash
+**Move Details to Tool Help:**
+
+```shell
 # ❌ BAD: Document all flags in SKILL.md
 search-conversations supports --text, --both, --after DATE, --before DATE, --limit N
 
@@ -143,59 +166,74 @@ search-conversations supports --text, --both, --after DATE, --before DATE, --lim
 search-conversations supports multiple modes and filters. Run --help for details.
 ```
 
-**Use cross-references:**
+**Use Cross-References:**
+
 ```markdown
 # ❌ BAD: Repeat workflow details
+
 When searching, dispatch subagent with template...
 [20 lines of repeated instructions]
 
 # ✅ GOOD: Reference other skill
+
 Always use subagents (50-100x context savings). REQUIRED: Use [other-skill-name] for workflow.
 ```
 
-**Compress examples:**
+**Compress Examples:**
+
 ```markdown
 # ❌ BAD: Verbose example (42 words)
+
 your human partner: "How did we handle authentication errors in React Router before?"
 You: I'll search past conversations for React Router authentication patterns.
 [Dispatch subagent with search query: "React Router authentication error handling 401"]
 
 # ✅ GOOD: Minimal example (20 words)
+
 Partner: "How did we handle auth errors in React Router?"
 You: Searching...
 [Dispatch subagent → synthesis]
 ```
 
-**Eliminate redundancy:**
-- Don't repeat what's in cross-referenced skills
+**Eliminate Redundancy:**
+
 - Don't explain what's obvious from command
 - Don't include multiple examples of same pattern
+- Don't repeat what's in cross-referenced skills
 
 **Verification:**
-```bash
+
+```shell
 wc -w skills/path/SKILL.md
 # getting-started workflows: aim for <150 each
 # Other frequently-loaded: aim for <200 total
 ```
 
-**Name by what you DO or core insight:**
+**Name by What You DO or Core Insight:**
+
 - ✅ `condition-based-waiting` > `async-test-helpers`
 - ✅ `using-skills` not `skill-usage`
 - ✅ `flatten-with-flags` > `data-structure-refactoring`
 - ✅ `root-cause-tracing` > `debugging-techniques`
 
-**Gerunds (-ing) work well for processes:**
+**Gerunds (-ing) Work Well for Processes:**
+
 - `creating-skills`, `testing-skills`, `debugging-with-logs`
 - Active, describes the action you're taking
 
 ### 5. Cross-Referencing Other Skills
 
-**When writing documentation that references other skills:**
+Point to other skills by name, so agents load them only when they need them.
+
+**When Writing Documentation That References Other Skills:**
 
 Use skill name only, with explicit requirement markers:
-- ✅ Good: `**REQUIRED SUB-SKILL:** Use agent-skills:test-driven-development`
-- ✅ Good: `**REQUIRED BACKGROUND:** You MUST understand agent-skills:debugging-and-error-recovery`
-- ❌ Bad: `See skills/testing/test-driven-development` (unclear if required)
-- ❌ Bad: `@skills/testing/test-driven-development/SKILL.md` (force-loads, burns context)
+
+| Reference                                                                                | Verdict                            |
+| ---------------------------------------------------------------------------------------- | ---------------------------------- |
+| `**REQUIRED SUB-SKILL:** Use agent-skills:test-driven-development`                       | ✅ Good                            |
+| `**REQUIRED BACKGROUND:** You MUST understand agent-skills:debugging-and-error-recovery` | ✅ Good                            |
+| `See skills/testing/test-driven-development`                                             | ❌ Bad: unclear if required        |
+| `@skills/testing/test-driven-development/SKILL.md`                                       | ❌ Bad: force-loads, burns context |
 
 **Why no @ links:** `@` syntax force-loads files immediately, consuming 200k+ context before you need them.
