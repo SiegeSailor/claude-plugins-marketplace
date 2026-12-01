@@ -52,10 +52,10 @@ fix: stop scalar exemption from leaking into arrays
 
 ## Before Committing
 
+- **Commit When Called**: Commit whenever a user, agent, skill, or plugin calls for one, without waiting for a separate request
 - **Let the Hook Run**: A failure means fixing the code, not passing `--no-verify`
 - **Stage Deliberately**: `git add -A` sweeps in unrelated work, so read `git status` first and never stage generated output
-- **Wait to Be Asked**: Commit only when asked, and push only when asked
-- **Work on a Branch**: Check whether the default branch deploys or releases on push before committing to it
+- **Stay on the Current Branch**: Commit on the branch that is checked out, and leave branching, pushing, and pull requests to the caller
 
 ## Red Flags
 
