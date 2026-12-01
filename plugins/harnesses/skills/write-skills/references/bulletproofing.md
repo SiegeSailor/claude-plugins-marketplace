@@ -1,39 +1,37 @@
 # Bulletproofing Skills Against Rationalization
 
-Part of harnesses:write-skills. Use it when the baseline failure is a
-discipline failure: the agent knows the rule and skips it under pressure.
-
-## Bulletproofing Skills Against Rationalization
+Part of harnesses:write-skills. Use it when the baseline failure is a discipline failure: the agent knows the rule and skips it under pressure.
 
 Skills that enforce discipline (like TDD) need to resist rationalization. Agents are smart and will find loopholes when under pressure.
 
-**Scope:** this toolkit is for discipline failures — an agent that knows the rule and skips it under pressure. For wrong-shaped output or omitted elements, prohibition-based bulletproofing backfires; use the forms in Match the Form to the Failure instead.
+**Scope:** this toolkit is for discipline failures — an agent that knows the rule and skips it under pressure. For wrong-shaped output or omitted elements, prohibition-based bulletproofing backfires; use the forms in [Match the Form to the Failure](../SKILL.md#match-the-form-to-the-failure) instead.
 
-**Psychology note:** Understanding WHY persuasion techniques work helps you apply them systematically. See persuasion-principles.md in this directory for research foundation (Cialdini, 2021; Meincke et al., 2025) on authority, commitment, scarcity, social proof, and unity principles.
+**Psychology note:** Understanding WHY persuasion techniques work helps you apply them systematically. See [persuasion-principles.md](persuasion-principles.md) in this directory for research foundation (Cialdini, 2021; Meincke et al., 2025) on authority, commitment, scarcity, social proof, and unity principles.
 
-### Close Every Loophole Explicitly
+## Close Every Loophole Explicitly
 
-Don't just state the rule - forbid specific workarounds:
+Don't just state the rule - forbid specific workarounds.
 
-<Bad>
+**Bad:**
+
 ```markdown
 Write code before test? Delete it.
 ```
-</Bad>
 
-<Good>
+**Good:**
+
 ```markdown
 Write code before test? Delete it. Start over.
 
 **No exceptions:**
+
 - Don't keep it as "reference"
 - Don't "adapt" it while writing tests
 - Don't look at it
 - Delete means delete
 ```
-</Good>
 
-### Address "Spirit vs Letter" Arguments
+## Address "Spirit vs Letter" Arguments
 
 Add foundational principle early:
 
@@ -43,19 +41,19 @@ Add foundational principle early:
 
 This cuts off entire class of "I'm following the spirit" rationalizations.
 
-### Build Rationalization Table
+## Build Rationalization Table
 
-Capture rationalizations from baseline testing (see Testing section below). Every excuse agents make goes in the table:
+Capture rationalizations from baseline testing (see [testing-skills-with-subagents.md](testing-skills-with-subagents.md)). Every excuse agents make goes in the table:
 
 ```markdown
-| Excuse | Reality |
-|--------|---------|
-| "Too simple to test" | Simple code breaks. Test takes 30 seconds. |
-| "I'll test after" | Tests passing immediately prove nothing. |
+| Excuse                           | Reality                                                                 |
+| -------------------------------- | ----------------------------------------------------------------------- |
+| "Too simple to test"             | Simple code breaks. Test takes 30 seconds.                              |
+| "I'll test after"                | Tests passing immediately prove nothing.                                |
 | "Tests after achieve same goals" | Tests-after = "what does this do?" Tests-first = "what should this do?" |
 ```
 
-### Create Red Flags List
+## Create Red Flags List
 
 Make it easy for agents to self-check when rationalizing:
 
@@ -71,9 +69,9 @@ Make it easy for agents to self-check when rationalizing:
 **All of these mean: Delete code. Start over with TDD.**
 ```
 
-### Update SDO for Violation Symptoms
+## Update SDO for Violation Symptoms
 
-Add to description: symptoms of when you're ABOUT to violate the rule:
+Add to the description the symptoms of when you're ABOUT to violate the rule, following the Skill Discovery Optimization (SDO) guidance in [discovery.md](discovery.md):
 
 ```yaml
 description: use when implementing any feature or bugfix, before writing implementation code

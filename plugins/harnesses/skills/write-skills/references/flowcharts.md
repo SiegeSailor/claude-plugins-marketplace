@@ -1,8 +1,10 @@
 # Flowcharts in Skills
 
-Part of harnesses:write-skills.
+Part of harnesses:write-skills: when a flowchart earns its place in a skill, and how to render one.
 
 ## Flowchart Usage
+
+Decide between a flowchart and Markdown like this:
 
 ```dot
 digraph when_flowchart {
@@ -17,21 +19,27 @@ digraph when_flowchart {
 }
 ```
 
-**Use flowcharts ONLY for:**
+**Use Flowcharts ONLY For:**
+
 - Non-obvious decision points
 - Process loops where you might stop too early
 - "When to use A vs B" decisions
 
-**Never use flowcharts for:**
-- Reference material → Tables, lists
-- Code examples → Markdown blocks
-- Linear instructions → Numbered lists
-- Labels without semantic meaning (step1, helper2)
+**Never Use Flowcharts For:**
 
-See `graphviz-conventions.dot` in this directory for graphviz style rules.
+| Content             | Use Instead     |
+| ------------------- | --------------- |
+| Code examples       | Markdown blocks |
+| Linear instructions | Numbered lists  |
+| Reference material  | Tables, lists   |
 
-**Visualizing for your human partner:** Use `render-graphs.js` in the write-skills directory to render a skill's flowcharts to SVG, run from there:
-```bash
+Never use labels without semantic meaning (step1, helper2) either.
+
+See [graphviz-conventions.dot](graphviz-conventions.dot) in this directory for graphviz style rules.
+
+**Visualizing for your human partner:** Use [`render-graphs.js`](../render-graphs.js) in the write-skills directory to render a skill's flowcharts to SVG, run from there:
+
+```shell
 node ./render-graphs.js ../some-skill           # Each diagram separately
 node ./render-graphs.js ../some-skill --combine # All diagrams in one SVG
 ```

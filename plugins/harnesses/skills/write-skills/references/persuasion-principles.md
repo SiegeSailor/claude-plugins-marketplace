@@ -1,150 +1,183 @@
 # Persuasion Principles for Skill Design
 
-## Overview
-
 LLMs respond to the same persuasion principles as humans. Understanding this psychology helps you design more effective skills - not to manipulate, but to ensure critical practices are followed even under pressure.
 
 **Research foundation:** Meincke et al. (2025) tested 7 persuasion principles with N=28,000 AI conversations. Persuasion techniques more than doubled compliance rates (33% → 72%, p < .001).
 
-## The Seven Principles
+## The 7 Principles
+
+Each principle below covers what it is, how it works in skills, and when to use or avoid it.
 
 ### 1. Authority
+
 **What it is:** Deference to expertise, credentials, or official sources.
 
-**How it works in skills:**
+**How It Works in Skills:**
+
 - Imperative language: "YOU MUST", "Never", "Always"
 - Non-negotiable framing: "No exceptions"
 - Eliminates decision fatigue and rationalization
 
-**When to use:**
+**When to Use:**
+
 - Discipline-enforcing skills (TDD, verification requirements)
 - Safety-critical practices
 - Established best practices
 
 **Example:**
+
 ```markdown
 ✅ Write code before test? Delete it. Start over. No exceptions.
 ❌ Consider writing tests first when feasible.
 ```
 
 ### 2. Commitment
+
 **What it is:** Consistency with prior actions, statements, or public declarations.
 
-**How it works in skills:**
+**How It Works in Skills:**
+
 - Require announcements: "Announce skill usage"
 - Force explicit choices: "Choose A, B, or C"
 - Use tracking: todos for checklists
 
-**When to use:**
+**When to Use:**
+
 - Ensuring skills are actually followed
 - Multi-step processes
 - Accountability mechanisms
 
 **Example:**
+
 ```markdown
 ✅ When you find a skill, you MUST announce: "I'm using [Skill Name]"
 ❌ Consider letting your partner know which skill you're using.
 ```
 
 ### 3. Scarcity
+
 **What it is:** Urgency from time limits or limited availability.
 
-**How it works in skills:**
+**How It Works in Skills:**
+
 - Time-bound requirements: "Before proceeding"
 - Sequential dependencies: "Immediately after X"
 - Prevents procrastination
 
-**When to use:**
+**When to Use:**
+
 - Immediate verification requirements
 - Time-sensitive workflows
 - Preventing "I'll do it later"
 
 **Example:**
+
 ```markdown
 ✅ After completing a task, IMMEDIATELY request code review before proceeding.
 ❌ You can review code when convenient.
 ```
 
 ### 4. Social Proof
+
 **What it is:** Conformity to what others do or what's considered normal.
 
-**How it works in skills:**
+**How It Works in Skills:**
+
 - Universal patterns: "Every time", "Always"
 - Failure modes: "X without Y = failure"
 - Establishes norms
 
-**When to use:**
+**When to Use:**
+
 - Documenting universal practices
 - Warning about common failures
 - Reinforcing standards
 
 **Example:**
+
 ```markdown
 ✅ Checklists without todo tracking = steps get skipped. Every time.
 ❌ Some people find a todo list helpful for checklists.
 ```
 
 ### 5. Unity
+
 **What it is:** Shared identity, "we-ness", in-group belonging.
 
-**How it works in skills:**
+**How It Works in Skills:**
+
 - Collaborative language: "our codebase", "we're colleagues"
 - Shared goals: "we both want quality"
 
-**When to use:**
+**When to Use:**
+
 - Collaborative workflows
 - Establishing team culture
 - Non-hierarchical practices
 
 **Example:**
+
 ```markdown
 ✅ We're colleagues working together. I need your honest technical judgment.
 ❌ You should probably tell me if I'm wrong.
 ```
 
 ### 6. Reciprocity
+
 **What it is:** Obligation to return benefits received.
 
-**How it works:**
+**How It Works:**
+
 - Use sparingly - can feel manipulative
 - Rarely needed in skills
 
-**When to avoid:**
+**When to Avoid:**
+
 - Almost always (other principles more effective)
 
 ### 7. Liking
+
 **What it is:** Preference for cooperating with those we like.
 
-**How it works:**
-- **DON'T USE for compliance**
+**How It Works:**
+
+- **DON'T use for compliance**
 - Conflicts with honest feedback culture
 - Creates sycophancy
 
-**When to avoid:**
+**When to Avoid:**
+
 - Always for discipline enforcement
 
 ## Principle Combinations by Skill Type
 
-| Skill Type | Use | Avoid |
-|------------|-----|-------|
+Combine principles by skill type:
+
+| Skill Type           | Use                                   | Avoid               |
+| -------------------- | ------------------------------------- | ------------------- |
+| Collaborative        | Unity + Commitment                    | Authority, Liking   |
 | Discipline-enforcing | Authority + Commitment + Social Proof | Liking, Reciprocity |
-| Guidance/technique | Moderate Authority + Unity | Heavy authority |
-| Collaborative | Unity + Commitment | Authority, Liking |
-| Reference | Clarity only | All persuasion |
+| Guidance/technique   | Moderate Authority + Unity            | Heavy authority     |
+| Reference            | Clarity only                          | All persuasion      |
 
 ## Why This Works: The Psychology
 
-**Bright-line rules reduce rationalization:**
+3 mechanisms explain why these principles work on LLMs.
+
+**Bright-Line Rules Reduce Rationalization:**
+
 - "YOU MUST" removes decision fatigue
 - Absolute language eliminates "is this an exception?" questions
 - Explicit anti-rationalization counters close specific loopholes
 
-**Implementation intentions create automatic behavior:**
+**Implementation Intentions Create Automatic Behavior:**
+
 - Clear triggers + required actions = automatic execution
 - "When X, do Y" more effective than "generally do Y"
 - Reduces cognitive load on compliance
 
-**LLMs are parahuman:**
+**LLMs Are Parahuman:**
+
 - Trained on human text containing these patterns
 - Authority language precedes compliance in training data
 - Commitment sequences (statement → action) frequently modeled
@@ -152,25 +185,31 @@ LLMs respond to the same persuasion principles as humans. Understanding this psy
 
 ## Ethical Use
 
+Use persuasion only where it serves the user.
+
 **Legitimate:**
-- Ensuring critical practices are followed
+
 - Creating effective documentation
+- Ensuring critical practices are followed
 - Preventing predictable failures
 
 **Illegitimate:**
-- Manipulating for personal gain
+
 - Creating false urgency
 - Guilt-based compliance
+- Manipulating for personal gain
 
 **The test:** Would this technique serve the user's genuine interests if they fully understood it?
 
 ## Research Citations
 
-**Cialdini, R. B. (2021).** *Influence: The Psychology of Persuasion (New and Expanded).* Harper Business.
-- Seven principles of persuasion
+**Cialdini, R. B. (2021).** _Influence: The Psychology of Persuasion (New and Expanded)._ Harper Business.
+
+- 7 principles of persuasion
 - Empirical foundation for influence research
 
 **Meincke, L., Shapiro, D., Duckworth, A. L., Mollick, E., Mollick, L., & Cialdini, R. (2025).** Call Me A Jerk: Persuading AI to Comply with Objectionable Requests. University of Pennsylvania.
+
 - Tested 7 principles with N=28,000 LLM conversations
 - Compliance increased 33% → 72% with persuasion techniques
 - Authority, commitment, scarcity most effective
@@ -180,8 +219,8 @@ LLMs respond to the same persuasion principles as humans. Understanding this psy
 
 When designing a skill, ask:
 
-1. **What type is it?** (Discipline vs. guidance vs. reference)
-2. **What behavior am I trying to change?**
-3. **Which principle(s) apply?** (Usually authority + commitment for discipline)
-4. **Am I combining too many?** (Don't use all seven)
-5. **Is this ethical?** (Serves user's genuine interests?)
+1. **What Type Is It?** (Discipline vs. guidance vs. reference)
+2. **What Behavior Am I Trying to Change?**
+3. **Which Principle(s) Apply?** (Usually authority + commitment for discipline)
+4. **Am I Combining Too Many?** (Don't use all 7)
+5. **Is This Ethical?** (Serves user's genuine interests?)
