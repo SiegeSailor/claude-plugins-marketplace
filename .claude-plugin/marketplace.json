@@ -27,6 +27,24 @@
         "markdown"
       ],
       "category": "productivity"
+    },
+    {
+      "name": "harnesses",
+      "source": "./plugins/harnesses",
+      "description": "Write and pressure-test the skills that shape how Claude works.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Jin Yu Zhang"
+      },
+      "repository": "https://github.com/SiegeSailor/claude-plugins-marketplace",
+      "license": "MIT",
+      "keywords": [
+        "skills",
+        "skill-authoring",
+        "testing",
+        "tdd"
+      ],
+      "category": "development"
     }
   ]
 }

@@ -16,6 +16,7 @@ Add the marketplace to make every plugin in [Plugins](#plugins) available, then 
 Each plugin lives in its own folder under `plugins/`:
 
 - [`conventions`](./plugins/conventions/): Follow shared conventions for best practices in a human-readable way
+- [`harnesses`](./plugins/harnesses/): Write and pressure-test the skills that shape how Claude works, adapted from [Superpowers](https://github.com/obra/superpowers) under its [MIT](./plugins/harnesses/skills/write-skills/LICENSE.md) license
 
 ## File Structure
 
