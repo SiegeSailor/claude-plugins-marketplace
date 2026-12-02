@@ -37,7 +37,7 @@ The marketplace and the plugins it serves live in the same repository, because `
 
 ## Adding a Plugin
 
-Name the plugin and its skills by the patterns in [Naming Claude Files](./plugins/conventions/skills/document/SKILL.md#naming-claude-files), then follow these steps:
+Name the plugin and its skills by the patterns in [Naming Claude Files](./plugins/conventions/skills/documenting/SKILL.md#naming-claude-files), then follow these steps:
 
 1. Create `plugins/[plugin]/.claude-plugin/plugin.json` with `name`, `version`, and `description`
 2. Add each skill as `plugins/[plugin]/skills/[skill]/SKILL.md` with `name` and `description` front matter, where the description states **when** to use the skill, not what it does
