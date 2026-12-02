@@ -1,9 +1,9 @@
 ---
-name: commit
+name: committing
 description: Use whenever committing, amending, squashing, or drafting a commit message in any repository.
 ---
 
-# Commit
+# Committing
 
 A commit message is one [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) line and nothing else:
 

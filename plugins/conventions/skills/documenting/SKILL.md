@@ -1,9 +1,9 @@
 ---
-name: document
+name: documenting
 description: Use whenever writing, editing, or reviewing a Markdown document in any repository and when naming a plugin, rule, or skill.
 ---
 
-# Document
+# Documenting
 
 Documentation is all about explicating the facts in a human-readable way following consistent styles and reduce the repeated contents across documents by referencing the facts by links.
 
@@ -22,12 +22,12 @@ grep -rn "<phrase>" --include="*.md"
 
 Name each plugin, rule, and skill by its pattern below, so its name tells what it is:
 
-| File   | Pattern                                 | Example                    |
-| ------ | --------------------------------------- | -------------------------- |
-| Agent  | `<singular_noun>`                       | `reviewer`                 |
-| Plugin | `<plural_noun>`                         | `conventions`              |
-| Rule   | `<singular_noun>`                       | `security`                 |
-| Skill  | `<verb>` with optional `-<description>` | `commit`, `update-website` |
+| File   | Pattern                                     | Example                          |
+| ------ | ------------------------------------------- | -------------------------------- |
+| Agent  | `<singular_noun>`                           | `reviewer`                       |
+| Plugin | `<plural_noun>`                             | `conventions`                    |
+| Rule   | `<singular_noun>`                           | `security`                       |
+| Skill  | `<verb-ing>` with optional `-<description>` | `committing`, `updating-website` |
 
 ## List File Structure
 
@@ -44,11 +44,11 @@ When listing the file structure, use the following format to show the hierarchy 
         └── 📁 .claude-plugin
             ├── plugin.json
         └── 📁 skills
-            └── 📁 commit
+            └── 📁 committing
                 ├── SKILL.md
                 ├── [name].md
                 ├── [script].(sh|py)
-            └── 📁 document
+            └── 📁 documenting
                 └── SKILL.md
 ```
 
