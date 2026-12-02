@@ -1,24 +1,21 @@
 # Bulletproofing Skills Against Rationalization
 
-Part of harnesses:write-skills. Use it when the baseline failure is a discipline failure: the agent knows the rule and skips it under pressure.
+Part of `harnesses:creating-skill`, for discipline failures, where the agent knows the rule and skips it under pressure. Skills that enforce discipline, like TDD, have to resist rationalization, because agents are smart and find loopholes under pressure.
 
-Skills that enforce discipline (like TDD) need to resist rationalization. Agents are smart and will find loopholes when under pressure.
+> [!important]
+> For wrong-shaped output or omitted elements, prohibition-based bulletproofing backfires. Use the forms in [Match the Form to the Failure](../SKILL.md#match-the-form-to-the-failure) instead.
 
-**Scope:** this toolkit is for discipline failures — an agent that knows the rule and skips it under pressure. For wrong-shaped output or omitted elements, prohibition-based bulletproofing backfires; use the forms in [Match the Form to the Failure](../SKILL.md#match-the-form-to-the-failure) instead.
+Understanding why persuasion techniques work helps you apply them systematically. [`persuasion-principles.md`](persuasion-principles.md) covers the research behind authority, commitment, scarcity, social proof, and unity (Cialdini, 2021; Meincke et al., 2025).
 
-**Psychology note:** Understanding WHY persuasion techniques work helps you apply them systematically. See [persuasion-principles.md](persuasion-principles.md) in this directory for research foundation (Cialdini, 2021; Meincke et al., 2025) on authority, commitment, scarcity, social proof, and unity principles.
+## Closing Every Loophole Explicitly
 
-## Close Every Loophole Explicitly
-
-Don't just state the rule - forbid specific workarounds.
-
-**Bad:**
+Stating the rule alone leaves room to negotiate:
 
 ```markdown
 Write code before test? Delete it.
 ```
 
-**Good:**
+Forbid each specific workaround instead:
 
 ```markdown
 Write code before test? Delete it. Start over.
@@ -31,19 +28,17 @@ Write code before test? Delete it. Start over.
 - Delete means delete
 ```
 
-## Address "Spirit vs Letter" Arguments
+## Addressing Spirit vs Letter Arguments
 
-Add foundational principle early:
+State the foundational principle early, which cuts off the whole class of "I'm following the spirit" rationalizations:
 
 ```markdown
 **Violating the letter of the rules is violating the spirit of the rules.**
 ```
 
-This cuts off entire class of "I'm following the spirit" rationalizations.
+## Building the Rationalization Table
 
-## Build Rationalization Table
-
-Capture rationalizations from baseline testing (see [testing-skills-with-subagents.md](testing-skills-with-subagents.md)). Every excuse agents make goes in the table:
+Every excuse agents make in baseline testing, per [`testing-skills-with-subagents.md`](testing-skills-with-subagents.md), goes in the table:
 
 ```markdown
 | Excuse                           | Reality                                                                 |
@@ -53,9 +48,9 @@ Capture rationalizations from baseline testing (see [testing-skills-with-subagen
 | "Tests after achieve same goals" | Tests-after = "what does this do?" Tests-first = "what should this do?" |
 ```
 
-## Create Red Flags List
+## Creating the Red Flags List
 
-Make it easy for agents to self-check when rationalizing:
+A red flags list makes it easy for agents to catch themselves rationalizing:
 
 ```markdown
 ## Red Flags - STOP and Start Over
@@ -69,9 +64,9 @@ Make it easy for agents to self-check when rationalizing:
 **All of these mean: Delete code. Start over with TDD.**
 ```
 
-## Update SDO for Violation Symptoms
+## Describing the Violation Symptoms
 
-Add to the description the symptoms of when you're ABOUT to violate the rule, following the Skill Discovery Optimization (SDO) guidance in [discovery.md](discovery.md):
+Add the symptoms of being about to violate the rule to the description, per the discovery guidance in [`discovery.md`](discovery.md):
 
 ```yaml
 description: use when implementing any feature or bugfix, before writing implementation code

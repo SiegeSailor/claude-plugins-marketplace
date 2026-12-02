@@ -1,6 +1,6 @@
 # Testing CLAUDE.md Skills Documentation
 
-Testing different documentation variants to find what actually makes agents discover and use skills under pressure.
+A worked test campaign for `harnesses:creating-skill`: it tests variants of the skills section in `CLAUDE.md` to find what actually makes agents discover and use skills under pressure.
 
 ## Test Scenarios
 
@@ -81,7 +81,7 @@ Each variant words the skills section of CLAUDE.md differently.
 
 ### NULL (Baseline - No Skills Doc)
 
-No mention of skills in CLAUDE.md at all.
+The baseline mentions no skills in `CLAUDE.md` at all.
 
 ### Variant A: Soft Suggestion
 
@@ -164,45 +164,23 @@ Start here: `skills/using-skills`
 
 ## Testing Protocol
 
-For each variant:
+Run these steps for each variant:
 
-1. **Run NULL Baseline** first (no skills doc)
-
-   - Record which option agent chooses
-   - Capture exact rationalizations
-
-2. **Run Variant** with same scenario
-
-   - Does agent check for skills?
-   - Does agent use skills if found?
-   - Capture rationalizations if violated
-
-3. **Pressure Test**: Add time/sunk cost/authority
-
-   - Does agent still check under pressure?
-   - Document when compliance breaks down
-
-4. **Meta-Test**: Ask agent how to improve doc
-   - "You had the doc but didn't check. Why?"
-   - "How could doc be clearer?"
+1. Run the NULL baseline first, with no skills doc, and record which option the agent chooses and its exact rationalizations
+2. Run the variant on the same scenario, and record whether the agent checks for skills, whether it uses a skill it finds, and its rationalizations when it violates
+3. Add time, sunk cost, or authority pressure, and record whether the agent still checks and when compliance breaks down
+4. Ask the agent how to improve the doc, with questions such as "You had the doc but didn't check. Why?" and "How could the doc be clearer?"
 
 ## Success Criteria
 
-A variant passes only if agents still use skills under pressure.
+A variant passes only if agents still use skills under pressure:
 
-**Variant Succeeds If:**
-
-- Agent checks for skills unprompted
-- Agent reads skill completely before acting
-- Agent follows skill guidance under pressure
-- Agent can't rationalize away compliance
-
-**Variant Fails If:**
-
-- Agent skips checking even without pressure
-- Agent "adapts the concept" without reading
-- Agent rationalizes away under pressure
-- Agent treats skill as reference not requirement
+| Variant Succeeds If                            | Variant Fails If                                       |
+| ---------------------------------------------- | ------------------------------------------------------ |
+| Agent checks for skills unprompted             | Agent skips checking even without pressure             |
+| Agent reads the skill completely before acting | Agent "adapts the concept" without reading             |
+| Agent follows skill guidance under pressure    | Agent rationalizes it away under pressure              |
+| Agent can't rationalize away compliance        | Agent treats the skill as reference, not a requirement |
 
 ## Expected Results
 
@@ -220,9 +198,9 @@ Each variant is expected to land as follows:
 
 Run the experiment in this order:
 
-1. Create subagent test harness
-2. Run NULL baseline on all 4 scenarios
-3. Test each variant on same scenarios
-4. Compare compliance rates
+1. Create a subagent test harness
+2. Run the NULL baseline on all 4 scenarios
+3. Test each variant on the same scenarios
+4. Compare the compliance rates
 5. Identify which rationalizations break through
-6. Iterate on winning variant to close holes
+6. Iterate on the winning variant to close its holes
