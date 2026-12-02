@@ -21,7 +21,7 @@ The [context window](https://platform.claude.com/docs/en/build-with-claude/conte
 
 Not every token in your Skill has an immediate cost. At startup, only the metadata (name and description) from all Skills is pre-loaded. Agents read SKILL.md only when the Skill becomes relevant, and read additional files only as needed. However, being concise in SKILL.md still matters: once an agent loads it, every token competes with conversation history and other context.
 
-**Default assumption**: Agents are already very smart
+The default assumption is that agents are already very smart.
 
 Only add context agents don't already have. Challenge each piece of information:
 
@@ -29,7 +29,7 @@ Only add context agents don't already have. Challenge each piece of information:
 - "Can I assume the agent knows this?"
 - "Does this paragraph justify its token cost?"
 
-**Good example: Concise** (approximately 50 tokens):
+A concise version takes approximately 50 tokens:
 
 ````markdown
 ## Extract PDF text
@@ -44,7 +44,7 @@ with pdfplumber.open("file.pdf") as pdf:
 ```
 ````
 
-**Bad example: Too verbose** (approximately 150 tokens):
+A verbose version takes approximately 150 tokens:
 
 ```markdown
 ## Extract PDF text
@@ -62,15 +62,15 @@ The concise version assumes the agent knows what PDFs are and how libraries work
 
 Match the level of specificity to the task's fragility and variability.
 
-**High freedom** (text-based instructions):
+#### High Freedom
 
-Use when:
+Use text-based instructions when:
 
 - Multiple approaches are valid
 - Decisions depend on context
 - Heuristics guide the approach
 
-Example:
+For example:
 
 ```markdown
 ## Code review process
@@ -81,15 +81,15 @@ Example:
 4. Verify adherence to project conventions
 ```
 
-**Medium freedom** (pseudocode or scripts with parameters):
+#### Medium Freedom
 
-Use when:
+Use pseudocode or scripts with parameters when:
 
 - A preferred pattern exists
 - Some variation is acceptable
 - Configuration affects behavior
 
-Example:
+For example:
 
 ````markdown
 ## Generate report
@@ -104,15 +104,15 @@ def generate_report(data, format="markdown", include_charts=True):
 ```
 ````
 
-**Low freedom** (specific scripts, few or no parameters):
+#### Low Freedom
 
-Use when:
+Use specific scripts, with few or no parameters, when:
 
 - Operations are fragile and error-prone
 - Consistency is critical
 - A specific sequence must be followed
 
-Example:
+For example:
 
 ````markdown
 ## Database migration
@@ -126,7 +126,7 @@ python scripts/migrate.py --verify --backup
 Do not modify the command or add additional flags.
 ````
 
-**Analogy**: Think of the agent as a robot exploring a path:
+Think of the agent as a robot exploring a path:
 
 - **Narrow Bridge with Cliffs on Both Sides**: There's only one safe way forward. Provide specific guardrails and exact instructions (low freedom). Example: database migrations that must run in exact sequence
 - **Open Field with No Hazards**: Many paths lead to success. Give general direction and trust the agent to find the best route (high freedom). Example: code reviews where context determines the best approach
@@ -135,7 +135,7 @@ Do not modify the command or add additional flags.
 
 Skills act as additions to models, so effectiveness depends on the underlying model. Test your Skill with all the models you plan to use it with.
 
-**Testing Considerations by Model**:
+What to check depends on the model:
 
 | Model         | Strength           | Question                                |
 | ------------- | ------------------ | --------------------------------------- |
@@ -160,7 +160,7 @@ Every Skill has a SKILL.md that starts with YAML frontmatter.
 
 Use consistent naming patterns to make Skills easier to reference and discuss. We recommend using **gerund form** (verb + -ing) for Skill names, as this clearly describes the activity or capability the Skill provides.
 
-**Good Naming Examples (Gerund Form)**:
+Good names use the gerund form:
 
 - "Analyzing spreadsheets"
 - "Managing databases"
@@ -168,12 +168,12 @@ Use consistent naming patterns to make Skills easier to reference and discuss. W
 - "Testing code"
 - "Writing documentation"
 
-**Acceptable Alternatives**:
+Acceptable alternatives:
 
 - Noun phrases: "PDF Processing", "Spreadsheet Analysis"
 - Action-oriented: "Process PDFs", "Analyze Spreadsheets"
 
-**Avoid**:
+Avoid:
 
 - Inconsistent patterns within your skill collection
 - Overly generic: "Documents", "Data", "Files"
@@ -190,55 +190,31 @@ Consistent naming makes it easier to:
 
 The `description` field enables Skill discovery and should include both what the Skill does and when to use it.
 
-> [!warning] > **Always write in third person**. The description is injected into the system prompt, and inconsistent point-of-view can cause discovery problems.
+> [!warning] > **Always write in third person**. The description is injected into the system prompt, and inconsistent point-of-view can cause discovery problems:
 >
 > - **Good**: "Processes Excel files and generates reports"
 > - **Avoid**: "I can help you process Excel files"
 > - **Avoid**: "You can use this to process Excel files"
 
-**Be specific and include key terms**. Include both what the Skill does and specific triggers/contexts for when to use it.
+Be specific and include key terms, covering both what the Skill does and the specific triggers and contexts for when to use it.
 
 Each Skill has exactly one description field. The description is critical for skill selection: agents use it to choose the right Skill from potentially 100+ available Skills. Your description must provide enough detail for an agent to know when to select this Skill, while the rest of SKILL.md provides the implementation details.
 
-Effective examples:
+Effective descriptions name the task and its triggers:
 
-**PDF Processing Skill:**
+| Skill             | Description                                                                                                                                                           |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Excel Analysis    | `Analyze Excel spreadsheets, create pivot tables, generate charts. Use when analyzing Excel files, spreadsheets, tabular data, or .xlsx files.`                       |
+| Git Commit Helper | `Generate descriptive commit messages by analyzing git diffs. Use when the user asks for help writing commit messages or reviewing staged changes.`                   |
+| PDF Processing    | `Extract text and tables from PDF files, fill forms, merge documents. Use when working with PDF files or when the user mentions PDFs, forms, or document extraction.` |
 
-```yaml
-description: Extract text and tables from PDF files, fill forms, merge documents. Use when working with PDF files or when the user mentions PDFs, forms, or document extraction.
-```
-
-**Excel Analysis Skill:**
-
-```yaml
-description: Analyze Excel spreadsheets, create pivot tables, generate charts. Use when analyzing Excel files, spreadsheets, tabular data, or .xlsx files.
-```
-
-**Git Commit Helper Skill:**
-
-```yaml
-description: Generate descriptive commit messages by analyzing git diffs. Use when the user asks for help writing commit messages or reviewing staged changes.
-```
-
-Avoid vague descriptions like these:
-
-```yaml
-description: Helps with documents
-```
-
-```yaml
-description: Processes data
-```
-
-```yaml
-description: Does stuff with files
-```
+Avoid vague descriptions such as `Helps with documents`, `Processes data`, or `Does stuff with files`.
 
 ### Progressive Disclosure Patterns
 
 SKILL.md serves as an overview that points agents to detailed materials as needed, like a table of contents in an onboarding guide. For an explanation of how progressive disclosure works, see [How Skills work](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview#how-skills-work) in the overview.
 
-**Practical Guidance:**
+In practice:
 
 - Keep SKILL.md body under 500 lines for optimal performance
 - Split content into separate files when approaching this limit
@@ -356,9 +332,9 @@ Agents read REDLINING.md or OOXML.md only when the user needs those features.
 
 Agents may partially read files when they're referenced from other referenced files. When encountering nested references, an agent might use commands like `head -100` to preview content rather than reading entire files, resulting in incomplete information.
 
-**Keep references one level deep from SKILL.md**. All reference files should link directly from SKILL.md to ensure agents read complete files when needed.
+Keep references 1 level deep from SKILL.md. All reference files should link directly from SKILL.md to ensure agents read complete files when needed.
 
-**Bad Example: Too Deep**:
+Too deep:
 
 ```markdown
 # SKILL.md
@@ -371,7 +347,7 @@ See [details.md](details.md)...
 Here's the actual information...
 ```
 
-**Good Example: One Level Deep**:
+1 level deep:
 
 ```markdown
 # SKILL.md
@@ -386,7 +362,7 @@ Here's the actual information...
 
 For reference files longer than 100 lines, include a table of contents at the top. This ensures agents can see the full scope of available information even when previewing with partial reads.
 
-**Example**:
+For example:
 
 ```markdown
 # API Reference
@@ -417,7 +393,7 @@ Break complex work into steps, and check each result before moving on.
 
 Break complex operations into clear, sequential steps. For particularly complex workflows, provide a checklist that the agent can copy into its response and check off as it progresses.
 
-**Example 1: Research synthesis workflow** (for Skills without code):
+A research synthesis workflow, for Skills without code:
 
 ````markdown
 ## Research synthesis workflow
@@ -459,7 +435,7 @@ Check that every claim references the correct source document. If citations are 
 
 This example shows how workflows apply to analysis tasks that don't require code. The checklist pattern works for any complex, multi-step process.
 
-**Example 2: PDF form filling workflow** (for Skills with code):
+A PDF form filling workflow, for Skills with code:
 
 ````markdown
 ## PDF form filling workflow
@@ -506,11 +482,11 @@ Clear steps prevent agents from skipping critical validation. The checklist help
 
 ### Implement Feedback Loops
 
-**Common pattern**: Run validator → fix errors → repeat
+The common pattern is to run the validator, fix the errors, and repeat.
 
 This pattern greatly improves output quality.
 
-**Example 1: Style guide compliance** (for Skills without code):
+Style guide compliance, for Skills without code:
 
 ```markdown
 ## Content review process
@@ -530,7 +506,7 @@ This pattern greatly improves output quality.
 
 This shows the validation loop pattern using reference documents instead of scripts. The "validator" is STYLE_GUIDE.md, and the agent performs the check by reading and comparing.
 
-**Example 2: Document editing process** (for Skills with code):
+A document editing process, for Skills with code:
 
 ```markdown
 ## Document editing process
@@ -556,14 +532,14 @@ Keep content accurate over time and consistent in its terms.
 
 Don't include information that will become outdated:
 
-**Bad example: Time-sensitive** (will become wrong):
+This time-sensitive version will become wrong:
 
 ```markdown
 If you're doing this before August 2025, use the old API.
 After August 2025, use the new API.
 ```
 
-**Good example** (use "old patterns" section):
+Use an "old patterns" section instead:
 
 ```markdown
 ## Current method
@@ -587,17 +563,11 @@ The old patterns section provides historical context without cluttering the main
 
 Choose one term and use it throughout the Skill:
 
-**Good - Consistent**:
-
-- Always "API endpoint"
-- Always "field"
-- Always "extract"
-
-**Bad - Inconsistent**:
-
-- Mix "API endpoint", "URL", "API route", "path"
-- Mix "field", "box", "element", "control"
-- Mix "extract", "pull", "get", "retrieve"
+| Consistent            | Inconsistent                                   |
+| --------------------- | ---------------------------------------------- |
+| Always "API endpoint" | Mix "API endpoint", "URL", "API route", "path" |
+| Always "extract"      | Mix "extract", "pull", "get", "retrieve"       |
+| Always "field"        | Mix "field", "box", "element", "control"       |
 
 Consistency helps agents understand and follow instructions.
 
@@ -609,7 +579,7 @@ Consistency helps agents understand and follow instructions.
 
 Provide templates for output format. Match the level of strictness to your needs.
 
-**For strict requirements** (like API responses or data formats):
+For strict requirements, like API responses or data formats:
 
 ````markdown
 ## Report structure
@@ -633,7 +603,7 @@ ALWAYS use this exact template structure:
 ```
 ````
 
-**For flexible guidance** (when adaptation is useful):
+For flexible guidance, when adaptation is useful:
 
 ````markdown
 ## Report structure
@@ -731,9 +701,9 @@ Measure a Skill against real tasks, then refine it with the agent.
 
 ### Build Evaluations First
 
-**Create evaluations BEFORE writing extensive documentation.** This ensures your Skill solves real problems rather than documenting imagined ones.
+Create evaluations before writing extensive documentation. This ensures your Skill solves real problems rather than documenting imagined ones.
 
-**Evaluation-Driven Development:**
+Evaluation-driven development runs in this order:
 
 1. **Identify Gaps**: Run your agent on representative tasks without a Skill. Document specific failures or missing context
 2. **Create Evaluations**: Build 3 scenarios that test these gaps
@@ -743,7 +713,7 @@ Measure a Skill against real tasks, then refine it with the agent.
 
 This approach ensures you're solving actual problems rather than anticipating requirements that may never materialize.
 
-**Evaluation Structure**:
+An evaluation looks like this:
 
 ```json
 {
@@ -765,13 +735,15 @@ This approach ensures you're solving actual problems rather than anticipating re
 
 The most effective Skill development process involves the agent itself. Work with one instance ("Agent A") to create a Skill that will be used by other instances ("Agent B"). Agent A helps you design and refine instructions, while Agent B tests them in real tasks. This works because the underlying models understand both how to write effective agent instructions and what information agents need.
 
-**Creating a New Skill:**
+#### Creating a New Skill
+
+Create a new Skill in these steps:
 
 1. **Complete a Task Without a Skill**: Work through a problem with Agent A using normal prompting. As you work, you'll naturally provide context, explain preferences, and share procedural knowledge. Notice what information you repeatedly provide
 
 2. **Identify the Reusable Pattern**: After completing the task, identify what context you provided that would be useful for similar future tasks
 
-   **Example**: If you worked through a BigQuery analysis, you might have provided table names, field definitions, filtering rules (like "always exclude test accounts"), and common query patterns.
+   For example, if you worked through a BigQuery analysis, you might have provided table names, field definitions, filtering rules (like "always exclude test accounts"), and common query patterns.
 
 3. **Ask Agent A to Create a Skill**: "Create a Skill that captures this BigQuery analysis pattern we just used. Include the table schemas, naming conventions, and the rule about filtering test accounts."
 
@@ -786,7 +758,7 @@ The most effective Skill development process involves the agent itself. Work wit
 
 7. **Iterate Based on Observation**: If Agent B struggles or misses something, return to Agent A with specifics: "When the agent used this Skill, it forgot to filter by date for Q4. Should we add a section about date filtering patterns?"
 
-**Iterating on Existing Skills:**
+#### Iterating on Existing Skills
 
 The same hierarchical pattern continues when improving Skills. You alternate between:
 
@@ -798,7 +770,7 @@ The same hierarchical pattern continues when improving Skills. You alternate bet
 
 2. **Observe Agent B's Behavior**: Note where it struggles, succeeds, or makes unexpected choices
 
-   **Example observation**: "When I asked Agent B for a regional sales report, it wrote the query but forgot to filter out test accounts, even though the Skill mentions this rule."
+   An example observation: "When I asked Agent B for a regional sales report, it wrote the query but forgot to filter out test accounts, even though the Skill mentions this rule."
 
 3. **Return to Agent A for Improvements**: Share the current SKILL.md and describe what you observed. Ask: "I noticed Agent B forgot to filter test accounts when I asked for a regional report. The Skill mentions filtering, but maybe it's not prominent enough?"
 
@@ -808,13 +780,15 @@ The same hierarchical pattern continues when improving Skills. You alternate bet
 
 6. **Repeat Based on Usage**: Continue this observe-refine-test cycle as you encounter new scenarios. Each iteration improves the Skill based on real agent behavior, not assumptions
 
-**Gathering Team Feedback:**
+#### Gathering Team Feedback
+
+Gather feedback from your team in these steps:
 
 1. Share Skills with teammates and observe their usage
 2. Ask: Does the Skill activate when expected? Are instructions clear? What's missing?
 3. Incorporate feedback to address blind spots in your own usage patterns
 
-**Why this approach works**: Agent A understands agent needs, you provide domain expertise, Agent B reveals gaps through real usage, and iterative refinement improves Skills based on observed behavior rather than assumptions.
+This approach works because Agent A understands agent needs, you provide domain expertise, Agent B reveals gaps through real usage, and iterative refinement improves Skills based on observed behavior rather than assumptions.
 
 ### Observe How Agents Navigate Skills
 
@@ -835,8 +809,8 @@ Avoid these 2 patterns in any Skill.
 
 Always use forward slashes in file paths, even on Windows:
 
-- ✓ **Good**: `scripts/helper.py`, `reference/guide.md`
-- ✗ **Avoid**: `scripts\helper.py`, `reference\guide.md`
+- **Good**: `scripts/helper.py`, `reference/guide.md`
+- **Avoid**: `scripts\helper.py`, `reference\guide.md`
 
 Unix-style paths work across all platforms, while Windows-style paths cause errors on Unix systems.
 
@@ -865,7 +839,7 @@ The sections below focus on Skills that include executable scripts. If your Skil
 
 When writing scripts for Skills, handle error conditions rather than punting to the agent.
 
-**Good Example: Handle Errors Explicitly**:
+Handle errors explicitly:
 
 ```python
 def process_file(path):
@@ -885,7 +859,7 @@ def process_file(path):
         return ''
 ```
 
-**Bad Example: Punt to the Agent**:
+Rather than punting to the agent:
 
 ```python
 def process_file(path):
@@ -895,7 +869,7 @@ def process_file(path):
 
 Configuration parameters should also be justified and documented to avoid "voodoo constants" (Ousterhout's law). If you don't know the right value, how will the agent determine it?
 
-**Good Example: Self-Documenting**:
+Document each value:
 
 ```python
 # HTTP requests typically complete within 30 seconds
@@ -907,7 +881,7 @@ REQUEST_TIMEOUT = 30
 MAX_RETRIES = 3
 ```
 
-**Bad Example: Magic Numbers**:
+Rather than leaving magic numbers:
 
 ```python
 TIMEOUT = 47  # Why 47?
@@ -918,8 +892,6 @@ RETRIES = 5   # Why 5?
 
 Even if your agent could write a script, pre-made scripts offer advantages:
 
-**Benefits of Utility Scripts**:
-
 - More reliable than generated code
 - Save tokens (no need to include code in context)
 - Save time (no code generation required)
@@ -929,14 +901,14 @@ Even if your agent could write a script, pre-made scripts offer advantages:
 
 The diagram above shows how executable scripts work alongside instruction files. The instruction file (forms.md) references the script, and the agent can execute it without loading its contents into context.
 
-**Important distinction**: Make clear in your instructions whether the agent should:
+Make clear in your instructions whether the agent should:
 
 - **Execute the Script** (most common): "Run `analyze_form.py` to extract fields"
 - **Read It as Reference** (for complex logic): "See `analyze_form.py` for the field extraction algorithm"
 
 For most utility scripts, execution is preferred because it's more reliable and efficient. See the [Runtime environment](#runtime-environment) section below for details on how script execution works.
 
-**Example**:
+For example:
 
 ````markdown
 ## Utility scripts
@@ -994,20 +966,20 @@ Agent vision capabilities help understand layouts and structures.
 
 When agents perform complex, open-ended tasks, they can make mistakes. The "plan-validate-execute" pattern catches errors early by having the agent first create a plan in a structured format, then validate that plan with a script before executing it.
 
-**Example**: Imagine asking the agent to update 50 form fields in a PDF based on a spreadsheet. Without validation, it might reference non-existent fields, create conflicting values, miss required fields, or apply updates incorrectly.
+For example, imagine asking the agent to update 50 form fields in a PDF based on a spreadsheet. Without validation, it might reference non-existent fields, create conflicting values, miss required fields, or apply updates incorrectly.
 
-**Solution**: Use the workflow pattern shown above (PDF form filling), but add an intermediate `changes.json` file that gets validated before applying changes. The workflow becomes: analyze → **create plan file** → **validate plan** → execute → verify.
+Use the workflow pattern shown above (PDF form filling), but add an intermediate `changes.json` file that gets validated before applying changes. The workflow becomes: analyze → **create plan file** → **validate plan** → execute → verify.
 
-**Why This Pattern Works:**
+This pattern works for 4 reasons:
 
 - **Catches Errors Early**: Validation finds problems before changes are applied
 - **Machine-Verifiable**: Scripts provide objective verification
 - **Reversible Planning**: The agent can iterate on the plan without touching originals
 - **Clear Debugging**: Error messages point to specific problems
 
-**When to use**: Batch operations, destructive changes, complex validation rules, high-stakes operations.
+Use it for batch operations, destructive changes, complex validation rules, and high-stakes operations.
 
-**Implementation tip**: Make validation scripts verbose with specific error messages like "Field 'signature_date' not found. Available fields: customer_name, order_total, signature_date_signed" to help the agent fix issues.
+Make validation scripts verbose with specific error messages like "Field 'signature_date' not found. Available fields: customer_name, order_total, signature_date_signed" to help the agent fix issues.
 
 ### Package Dependencies
 
@@ -1022,14 +994,18 @@ List required packages in your SKILL.md and verify they're available in the [cod
 
 Skills run in a code execution environment with filesystem access, bash commands, and code execution capabilities. For the conceptual explanation of this architecture, see [The Skills architecture](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview#the-skills-architecture) in the overview.
 
-**How Agents Access Skills:**
+#### How Agents Access Skills
+
+Agents reach a Skill's content in 4 ways:
 
 1. **Metadata Pre-Loaded**: At startup, the name and description from all Skills' YAML frontmatter are loaded into the system prompt
 2. **Files Read On-Demand**: Agents use their file-reading tools to access SKILL.md and other files from the filesystem when needed
 3. **Scripts Executed Efficiently**: Utility scripts can be executed via bash without loading their full contents into context. Only the script's output consumes tokens
 4. **No Context Penalty for Large Files**: Reference files, data, or documentation don't consume context tokens until actually read
 
-**How This Affects Your Authoring:**
+#### How This Affects Your Authoring
+
+Write the Skill for that model:
 
 - **File Paths Matter**: Agents navigate your skill directory like a filesystem. Use forward slashes (`reference/guide.md`), not backslashes
 - **Name Files Descriptively**: Use names that indicate content: `form_validation_rules.md`, not `doc2.md`
@@ -1043,7 +1019,7 @@ Skills run in a code execution environment with filesystem access, bash commands
   - "See `analyze_form.py` for the extraction algorithm" (read as reference)
 - **Test File Access Patterns**: Verify the agent can navigate your directory structure by testing with real requests
 
-**Example:** `SKILL.md` gives the overview and points to the reference files, which cover revenue metrics (`finance.md`), usage analytics (`product.md`), and pipeline data (`sales.md`):
+For example, `SKILL.md` gives the overview and points to the reference files, which cover revenue metrics (`finance.md`), usage analytics (`product.md`), and pipeline data (`sales.md`):
 
 ```plaintext
 └── 📁 bigquery-skill
@@ -1062,9 +1038,7 @@ For complete details on the technical architecture, see [How Skills work](https:
 
 If your Skill uses MCP (Model Context Protocol) tools, always use fully qualified tool names to avoid "tool not found" errors.
 
-**Format**: `ServerName:tool_name`
-
-**Example**:
+Use the format `ServerName:tool_name`, for example:
 
 ```markdown
 Use the BigQuery:bigquery_schema tool to retrieve table schemas.
