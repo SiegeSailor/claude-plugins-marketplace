@@ -6,25 +6,52 @@ LLMs respond to the same persuasion principles as humans. Understanding the psyc
 
 Each principle works through its own mechanism, and only some belong in a skill:
 
-| Principle    | What It Is                                                         | How It Works in Skills                                                                                                                       | Use When                                                                                                           |
-| ------------ | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| Authority    | Deference to expertise, credentials, or official sources           | Imperative language ("YOU MUST", "Never", "Always") and non-negotiable framing ("No exceptions") remove decision fatigue and rationalization | Discipline-enforcing skills such as TDD or verification, safety-critical practices, and established best practices |
-| Commitment   | Consistency with prior actions, statements, or public declarations | Required announcements ("Announce skill usage"), explicit choices ("Choose A, B, or C"), and tracking with todos for checklists              | Making sure skills are followed, multi-step processes, and accountability                                          |
-| Liking       | Preference for cooperating with those we like                      | Never use it for compliance, because it conflicts with an honest feedback culture and creates sycophancy                                     | Never, and always avoid it for discipline enforcement                                                              |
-| Reciprocity  | Obligation to return benefits received                             | Rarely needed, and it can feel manipulative, so use it sparingly                                                                             | Almost never, since the other principles work better                                                               |
-| Scarcity     | Urgency from time limits or limited availability                   | Time-bound requirements ("Before proceeding") and sequential dependencies ("Immediately after X") prevent procrastination                    | Immediate verification, time-sensitive workflows, and preventing "I'll do it later"                                |
-| Social Proof | Conformity to what others do or what is considered normal          | Universal patterns ("Every time", "Always") and failure modes ("X without Y = failure") establish norms                                      | Documenting universal practices, warning about common failures, and reinforcing standards                          |
-| Unity        | Shared identity, "we-ness", in-group belonging                     | Collaborative language ("our codebase", "we're colleagues") and shared goals ("we both want quality")                                        | Collaborative workflows, team culture, and non-hierarchical practices                                              |
+- **Authority**:
+  - **What It Is**: Deference to expertise, credentials, or official sources
+  - **How It Works in Skills**: Imperative language ("YOU MUST", "Never", "Always") and non-negotiable framing ("No exceptions") remove decision fatigue and rationalization
+  - **Use When**: Discipline-enforcing skills such as TDD or verification, safety-critical practices, and established best practices
+- **Commitment**:
+  - **What It Is**: Consistency with prior actions, statements, or public declarations
+  - **How It Works in Skills**: Required announcements ("Announce skill usage"), explicit choices ("Choose A, B, or C"), and tracking with todos for checklists
+  - **Use When**: Making sure skills are followed, multi-step processes, and accountability
+- **Liking**:
+  - **What It Is**: Preference for cooperating with those we like
+  - **How It Works in Skills**: Never use it for compliance, because it conflicts with an honest feedback culture and creates sycophancy
+  - **Use When**: Never, and always avoid it for discipline enforcement
+- **Reciprocity**:
+  - **What It Is**: Obligation to return benefits received
+  - **How It Works in Skills**: Rarely needed, and it can feel manipulative, so use it sparingly
+  - **Use When**: Almost never, since the other principles work better
+- **Scarcity**:
+  - **What It Is**: Urgency from time limits or limited availability
+  - **How It Works in Skills**: Time-bound requirements ("Before proceeding") and sequential dependencies ("Immediately after X") prevent procrastination
+  - **Use When**: Immediate verification, time-sensitive workflows, and preventing "I'll do it later"
+- **Social Proof**:
+  - **What It Is**: Conformity to what others do or what is considered normal
+  - **How It Works in Skills**: Universal patterns ("Every time", "Always") and failure modes ("X without Y = failure") establish norms
+  - **Use When**: Documenting universal practices, warning about common failures, and reinforcing standards
+- **Unity**:
+  - **What It Is**: Shared identity, "we-ness", in-group belonging
+  - **How It Works in Skills**: Collaborative language ("our codebase", "we're colleagues") and shared goals ("we both want quality")
+  - **Use When**: Collaborative workflows, team culture, and non-hierarchical practices
 
 Each usable principle reads like this in a skill:
 
-| Principle    | Good                                                                          | Bad                                                            |
-| ------------ | ----------------------------------------------------------------------------- | -------------------------------------------------------------- |
-| Authority    | "Write code before test? Delete it. Start over. No exceptions."               | "Consider writing tests first when feasible."                  |
-| Commitment   | "When you find a skill, you MUST announce: "I'm using [Skill Name]""          | "Consider letting your partner know which skill you're using." |
-| Scarcity     | "After completing a task, IMMEDIATELY request code review before proceeding." | "You can review code when convenient."                         |
-| Social Proof | "Checklists without todo tracking = steps get skipped. Every time."           | "Some people find a todo list helpful for checklists."         |
-| Unity        | "We're colleagues working together. I need your honest technical judgment."   | "You should probably tell me if I'm wrong."                    |
+- **Authority**:
+  - **Good**: "Write code before test? Delete it. Start over. No exceptions."
+  - **Bad**: "Consider writing tests first when feasible."
+- **Commitment**:
+  - **Good**: "When you find a skill, you MUST announce: "I'm using [Skill Name]""
+  - **Bad**: "Consider letting your partner know which skill you're using."
+- **Scarcity**:
+  - **Good**: "After completing a task, IMMEDIATELY request code review before proceeding."
+  - **Bad**: "You can review code when convenient."
+- **Social Proof**:
+  - **Good**: "Checklists without todo tracking = steps get skipped. Every time."
+  - **Bad**: "Some people find a todo list helpful for checklists."
+- **Unity**:
+  - **Good**: "We're colleagues working together. I need your honest technical judgment."
+  - **Bad**: "You should probably tell me if I'm wrong."
 
 ## Principle Combinations by Skill Type
 
@@ -41,11 +68,9 @@ Combine principles by skill type:
 
 3 mechanisms explain why these principles work on LLMs:
 
-| Mechanism                                           | Why It Works                                                                                                                                                                           |
-| --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bright-line rules reduce rationalization            | "YOU MUST" removes decision fatigue, absolute language removes "is this an exception?" questions, and explicit anti-rationalization counters close specific loopholes                  |
-| Implementation intentions create automatic behavior | Clear triggers with required actions execute automatically, "When X, do Y" beats "generally do Y", and compliance costs less effort                                                    |
-| LLMs are parahuman                                  | Trained on human text full of these patterns, models see authority language precede compliance, commitment sequences from statement to action, and social proof that establishes norms |
+- **Bright-Line Rules Reduce Rationalization**: "YOU MUST" removes decision fatigue, absolute language removes "is this an exception?" questions, and explicit anti-rationalization counters close specific loopholes
+- **Implementation Intentions Create Automatic Behavior**: Clear triggers with required actions execute automatically, "When X, do Y" beats "generally do Y", and compliance costs less effort
+- **LLMs Are Parahuman**: Trained on human text full of these patterns, models see authority language precede compliance, commitment sequences from statement to action, and social proof that establishes norms
 
 ## Ethical Use
 

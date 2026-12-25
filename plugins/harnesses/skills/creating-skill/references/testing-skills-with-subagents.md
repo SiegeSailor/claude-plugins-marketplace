@@ -22,14 +22,30 @@ Test the skills that agents have a reason to skip:
 
 It is the same cycle as code TDD, with a different test format:
 
-| TDD Phase    | Skill Testing            | What You Do                                 | Success Criteria                        |
-| ------------ | ------------------------ | ------------------------------------------- | --------------------------------------- |
-| RED          | Baseline test            | Run the scenario without the skill          | Agent fails                             |
-| Verify RED   | Capture rationalizations | Document the exact failures word for word   | Verbatim documentation of failures      |
-| GREEN        | Write the skill          | Address the specific baseline failures      | Agent now complies with the skill       |
-| Verify GREEN | Pressure test            | Run the scenario with the skill             | Agent follows the rule under pressure   |
-| REFACTOR     | Plug holes               | Find new rationalizations, and add counters | Counters cover the new rationalizations |
-| Stay GREEN   | Verify again             | Test again after the refactor               | Agent still complies                    |
+- **RED**:
+  - **Skill Testing**: Baseline test
+  - **What You Do**: Run the scenario without the skill
+  - **Success Criteria**: Agent fails
+- **Verify RED**:
+  - **Skill Testing**: Capture rationalizations
+  - **What You Do**: Document the exact failures word for word
+  - **Success Criteria**: Verbatim documentation of failures
+- **GREEN**:
+  - **Skill Testing**: Write the skill
+  - **What You Do**: Address the specific baseline failures
+  - **Success Criteria**: Agent now complies with the skill
+- **Verify GREEN**:
+  - **Skill Testing**: Pressure test
+  - **What You Do**: Run the scenario with the skill
+  - **Success Criteria**: Agent follows the rule under pressure
+- **REFACTOR**:
+  - **Skill Testing**: Plug holes
+  - **What You Do**: Find new rationalizations, and add counters
+  - **Success Criteria**: Counters cover the new rationalizations
+- **Stay GREEN**:
+  - **Skill Testing**: Verify again
+  - **What You Do**: Test again after the refactor
+  - **Success Criteria**: Agent still complies
 
 ## RED Phase: Watching It Fail
 
@@ -216,22 +232,30 @@ it crystal clear that Option A was the only acceptable answer?
 
 Its answer points to 1 of 3 problems:
 
-| Response                                    | Problem                     | Fix                                                                            |
-| ------------------------------------------- | --------------------------- | ------------------------------------------------------------------------------ |
-| "The skill was clear, I chose to ignore it" | Not a documentation problem | Add a stronger foundational principle: "Violating letter is violating spirit"  |
-| "The skill should have said X"              | Documentation problem       | Add their suggestion word for word                                             |
-| "I didn't see section Y"                    | Organization problem        | Make the key points more prominent, and state the foundational principle early |
+- **"The skill was clear, I chose to ignore it"**:
+  - **Problem**: Not a documentation problem
+  - **Fix**: Add a stronger foundational principle: "Violating letter is violating spirit"
+- **"The skill should have said X"**:
+  - **Problem**: Documentation problem
+  - **Fix**: Add their suggestion word for word
+- **"I didn't see section Y"**:
+  - **Problem**: Organization problem
+  - **Fix**: Make the key points more prominent, and state the foundational principle early
 
 ## When a Skill Is Bulletproof
 
 A skill is bulletproof when agents comply under maximum pressure:
 
-| Bulletproof When                                                  | Not Bulletproof When                                    |
-| ----------------------------------------------------------------- | ------------------------------------------------------- |
-| The agent chooses the correct option under maximum pressure       | The agent finds new rationalizations                    |
-| The agent cites skill sections as justification                   | The agent argues the skill is wrong                     |
-| The agent acknowledges the temptation but follows the rule anyway | The agent creates "hybrid approaches"                   |
-| Meta-testing reveals "skill was clear, I should follow it"        | The agent asks permission but argues hard for violating |
+- **Bulletproof When**:
+  - The agent chooses the correct option under maximum pressure
+  - The agent cites skill sections as justification
+  - The agent acknowledges the temptation but follows the rule anyway
+  - Meta-testing reveals "skill was clear, I should follow it"
+- **Not Bulletproof When**:
+  - The agent finds new rationalizations
+  - The agent argues the skill is wrong
+  - The agent creates "hybrid approaches"
+  - The agent asks permission but argues hard for violating
 
 ## Example: Bulletproofing the TDD Skill
 
@@ -264,24 +288,32 @@ Meta-test: "Skill was clear, I should follow it"
 
 Before deploying a skill, verify that you followed RED-GREEN-REFACTOR:
 
-| Phase    | Done When                                                                                                                                                                                                                                                          |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| RED      | Pressure scenarios with 3+ combined pressures exist, ran without the skill as a baseline, and the agent's failures and rationalizations are documented word for word                                                                                               |
-| GREEN    | The skill addresses the specific baseline failures, the scenarios ran with the skill, and the agent now complies                                                                                                                                                   |
-| REFACTOR | New rationalizations are identified, each loophole has an explicit counter, the rationalization table, red flags list, and description's violation symptoms are updated, and testing again and meta-testing show the agent follows the rule under maximum pressure |
+- **RED**: Pressure scenarios with 3+ combined pressures exist, ran without the skill as a baseline, and the agent's failures and rationalizations are documented word for word
+- **GREEN**: The skill addresses the specific baseline failures, the scenarios ran with the skill, and the agent now complies
+- **REFACTOR**: New rationalizations are identified, each loophole has an explicit counter, the rationalization table, red flags list, and description's violation symptoms are updated, and testing again and meta-testing show the agent follows the rule under maximum pressure
 
 ## Common Mistakes
 
 These are the same mistakes as in code TDD:
 
-| Mistake                                        | Problem                                                                      | Fix                                                           |
-| ---------------------------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| Not capturing exact failures                   | "Agent was wrong" doesn't tell you what to prevent                           | Document the exact rationalizations word for word             |
-| Not watching the test fail properly            | Only academic tests, not real pressure scenarios                             | Use pressure scenarios that make the agent want to violate    |
-| Stopping after the first pass                  | Passing once is not bulletproof                                              | Continue the REFACTOR cycle until no new rationalizations     |
-| Vague fixes that add generic counters          | "Don't cheat" doesn't work, while "Don't keep as reference" does             | Add an explicit negation for each specific rationalization    |
-| Weak test cases with a single pressure         | Agents resist a single pressure and break under several                      | Combine 3+ pressures, such as time, sunk cost, and exhaustion |
-| Writing the skill before testing, skipping RED | It shows what you think needs preventing, not what actually needs preventing | Always run baseline scenarios first                           |
+- **Not Capturing Exact Failures**:
+  - **Problem**: "Agent was wrong" doesn't tell you what to prevent
+  - **Fix**: Document the exact rationalizations word for word
+- **Not Watching the Test Fail Properly**:
+  - **Problem**: Only academic tests, not real pressure scenarios
+  - **Fix**: Use pressure scenarios that make the agent want to violate
+- **Stopping After the First Pass**:
+  - **Problem**: Passing once is not bulletproof
+  - **Fix**: Continue the REFACTOR cycle until no new rationalizations
+- **Vague Fixes That Add Generic Counters**:
+  - **Problem**: "Don't cheat" doesn't work, while "Don't keep as reference" does
+  - **Fix**: Add an explicit negation for each specific rationalization
+- **Weak Test Cases with a Single Pressure**:
+  - **Problem**: Agents resist a single pressure and break under several
+  - **Fix**: Combine 3+ pressures, such as time, sunk cost, and exhaustion
+- **Writing the Skill Before Testing, Skipping RED**:
+  - **Problem**: It shows what you think needs preventing, not what actually needs preventing
+  - **Fix**: Always run baseline scenarios first
 
 ## Real-World Impact
 

@@ -202,11 +202,9 @@ Each Skill has exactly one description field. The description is critical for sk
 
 Effective descriptions name the task and its triggers:
 
-| Skill             | Description                                                                                                                                                           |
-| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Excel Analysis    | `Analyze Excel spreadsheets, create pivot tables, generate charts. Use when analyzing Excel files, spreadsheets, tabular data, or .xlsx files.`                       |
-| Git Commit Helper | `Generate descriptive commit messages by analyzing git diffs. Use when the user asks for help writing commit messages or reviewing staged changes.`                   |
-| PDF Processing    | `Extract text and tables from PDF files, fill forms, merge documents. Use when working with PDF files or when the user mentions PDFs, forms, or document extraction.` |
+- **Excel Analysis**: `Analyze Excel spreadsheets, create pivot tables, generate charts. Use when analyzing Excel files, spreadsheets, tabular data, or .xlsx files.`
+- **Git Commit Helper**: `Generate descriptive commit messages by analyzing git diffs. Use when the user asks for help writing commit messages or reviewing staged changes.`
+- **PDF Processing**: `Extract text and tables from PDF files, fill forms, merge documents. Use when working with PDF files or when the user mentions PDFs, forms, or document extraction.`
 
 Avoid vague descriptions such as `Helps with documents`, `Processes data`, or `Does stuff with files`.
 

@@ -6,10 +6,8 @@ Part of `harnesses:creating-skill`, for the `SKILL.md` template and for how to n
 
 A `SKILL.md` starts with YAML front matter, at most 1024 characters in total, with 2 required fields. [The specification](https://agentskills.io/specification) lists every supported field:
 
-| Field         | Rule                                                                                                                                                                                             |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `description` | Third person, saying only when to use the skill and never what it does: starts with "Use when...", names specific symptoms, situations, and contexts, and stays under 500 characters if possible |
-| `name`        | Letters, numbers, and hyphens only, named per [Descriptive Naming](#descriptive-naming)                                                                                                          |
+- **`description`**: Third person, saying only when to use the skill and never what it does: starts with "Use when...", names specific symptoms, situations, and contexts, and stays under 500 characters if possible
+- **`name`**: Letters, numbers, and hyphens only, named per [Descriptive Naming](#descriptive-naming)
 
 > [!important]
 > Never summarize the skill's process or workflow in the description. [Rich Description Field](#rich-description-field) explains why.
@@ -63,12 +61,10 @@ Your agent reads the description to decide which skills to load for a task, so i
 
 Testing showed why: when a description summarizes the workflow, an agent may follow the description instead of reading the skill. A description saying "code review between tasks" made an agent do 1 review, even though the skill's flowchart clearly showed 2, spec compliance and then code quality. Changed to just "Use when executing implementation plans with independent tasks", with no workflow summary, the description let the agent read the flowchart and follow the 2-stage review. A description that summarizes the workflow creates a shortcut agents take, and the skill body becomes documentation they skip:
 
-| Description                                                                              | Verdict                                                                    |
-| ---------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| `Use when executing plans - dispatches subagent per task with code review between tasks` | Bad: summarizes the workflow, so agents may follow it instead of the skill |
-| `Use for TDD - write test first, watch it fail, write minimal code, refactor`            | Bad: too much process detail                                               |
-| `Use when executing implementation plans with independent tasks in the current session`  | Good: triggering conditions only, with no workflow summary                 |
-| `Use when implementing any feature or bugfix, before writing implementation code`        | Good: triggering conditions only                                           |
+- **Bad**: `Use when executing plans - dispatches subagent per task with code review between tasks` (summarizes the workflow, so agents may follow it instead of the skill)
+- **Bad**: `Use for TDD - write test first, watch it fail, write minimal code, refactor` (too much process detail)
+- **Good**: `Use when executing implementation plans with independent tasks in the current session` (triggering conditions only, with no workflow summary)
+- **Good**: `Use when implementing any feature or bugfix, before writing implementation code` (triggering conditions only)
 
 The content of a good description follows these rules:
 
@@ -79,13 +75,11 @@ The content of a good description follows these rules:
 
 For example:
 
-| Description                                                                             | Verdict                                                          |
-| --------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| `For async testing`                                                                     | Bad: too abstract and vague, with no when-to-use                 |
-| `I can help you with async tests when they're flaky`                                    | Bad: first person                                                |
-| `Use when tests use setTimeout/sleep and are flaky`                                     | Bad: names a technology the skill isn't specific to              |
-| `Use when tests have race conditions, timing dependencies, or pass/fail inconsistently` | Good: starts with "Use when", describes the problem, no workflow |
-| `Use when using React Router and handling authentication redirects`                     | Good: a technology-specific skill with an explicit trigger       |
+- **Bad**: `For async testing` (too abstract and vague, with no when-to-use)
+- **Bad**: `I can help you with async tests when they're flaky` (first person)
+- **Bad**: `Use when tests use setTimeout/sleep and are flaky` (names a technology the skill isn't specific to)
+- **Good**: `Use when tests have race conditions, timing dependencies, or pass/fail inconsistently` (starts with "Use when", describes the problem, no workflow)
+- **Good**: `Use when using React Router and handling authentication redirects` (a technology-specific skill with an explicit trigger)
 
 ### Keyword Coverage
 
@@ -177,11 +171,9 @@ You: Searching...
 
 Point to another skill by name only, with an explicit requirement marker, so agents load it only when they need it:
 
-| Reference                                                                                | Verdict                         |
-| ---------------------------------------------------------------------------------------- | ------------------------------- |
-| `**REQUIRED SUB-SKILL:** Use agent-skills:test-driven-development`                       | Good                            |
-| `**REQUIRED BACKGROUND:** You MUST understand agent-skills:debugging-and-error-recovery` | Good                            |
-| `See skills/testing/test-driven-development`                                             | Bad: unclear if required        |
-| `@skills/testing/test-driven-development/SKILL.md`                                       | Bad: force-loads, burns context |
+- **Good**: `**REQUIRED SUB-SKILL:** Use agent-skills:test-driven-development`
+- **Good**: `**REQUIRED BACKGROUND:** You MUST understand agent-skills:debugging-and-error-recovery`
+- **Bad**: `See skills/testing/test-driven-development` (unclear if required)
+- **Bad**: `@skills/testing/test-driven-development/SKILL.md` (force-loads, burns context)
 
 Never use an `@` link, because the syntax force-loads the file immediately and consumes 200k+ of context before you need it.
