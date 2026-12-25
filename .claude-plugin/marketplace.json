@@ -12,7 +12,7 @@
       "name": "conventions",
       "source": "./plugins/conventions",
       "description": "Follow shared conventions for best practices in a human-readable way.",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "author": {
         "name": "Jin Yu Zhang"
       },
@@ -32,7 +32,7 @@
       "name": "harnesses",
       "source": "./plugins/harnesses",
       "description": "Write and pressure-test the skills that shape how Claude works.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": {
         "name": "Jin Yu Zhang"
       },
