@@ -62,7 +62,7 @@ Follow these styles strictly, and prompt the user if any of them conflicts with 
 - **Comply with Terminology**: Use consistent terms across documents
 - **Fence Code Blocks**: Tag code blocks with the correct language, e.g., `shell` for terminal commands
 - **Follow Heading Patterns**: Same pattern for headers in a list or a table, e.g., Do Foo, Amazing Bar
-- **Format Items**: Use tables when 3 or more items share the same shape, a list when they do not
+- **Format Items**: Use a table only when 3 or more items share 2 or more short attributes and every raw row fits in 120 characters, a list otherwise
 - **Give Minimum Context**: For heading level 1, 2, and 3, give at least 1 sentence of context after the title
 - **Link with Relative Paths**: Write relative links when linking to another file, and check that each one resolves
 - **Mention File Location**: State what the filename and location are when it matters
