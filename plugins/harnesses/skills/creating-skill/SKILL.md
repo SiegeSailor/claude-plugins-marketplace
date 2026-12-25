@@ -26,12 +26,10 @@ A skill is a reference guide for a proven technique, pattern, or tool that helps
 
 Create a skill for a technique that wasn't obvious to you, that you would reference again across projects, that applies broadly, and that others would benefit from. Everything else belongs somewhere else:
 
-| Case                                    | Put It In Instead                                                            |
-| --------------------------------------- | ---------------------------------------------------------------------------- |
-| Mechanical constraints                  | Automation, such as a regex or a validation, keeping docs for judgment calls |
-| One-off solutions                       | Nowhere                                                                      |
-| Project-specific conventions            | The project's instructions file                                              |
-| Standard practices documented elsewhere | The existing documentation                                                   |
+- **Mechanical Constraints**: Automation, such as a regex or a validation, keeping docs for judgment calls
+- **One-Off Solutions**: Nowhere
+- **Project-Specific Conventions**: The project's instructions file
+- **Standard Practices Documented Elsewhere**: The existing documentation
 
 ## The Iron Law
 
@@ -82,12 +80,22 @@ Full pressure scenarios are the final gate, but each run is slow and expensive. 
 
 Each skill type needs its own kind of test:
 
-| Skill Type                                    | Examples                                                           | Test With                                                                                                      | Success Means                                          |
-| --------------------------------------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| Discipline-enforcing (rules and requirements) | TDD, verification-before-completion, designing-before-coding       | Academic questions, pressure scenarios, and combined pressures such as time, sunk cost, and exhaustion         | The agent follows the rule under maximum pressure      |
-| Pattern (mental models)                       | reducing-complexity, information-hiding                            | Recognition scenarios, application scenarios, and counter-examples of when not to apply it                     | The agent identifies when and how to apply the pattern |
-| Reference (documentation and APIs)            | API documentation, command references, library guides              | Retrieval scenarios, application scenarios, and gap tests for common use cases                                 | The agent finds and correctly applies the information  |
-| Technique (how-to guides)                     | condition-based-waiting, root-cause-tracing, defensive-programming | Application scenarios, variation scenarios for edge cases, and missing-information tests for gaps in the steps | The agent applies the technique to a new scenario      |
+- **Discipline-Enforcing (Rules and Requirements)**:
+  - **Examples**: TDD, verification-before-completion, designing-before-coding
+  - **Test With**: Academic questions, pressure scenarios, and combined pressures such as time, sunk cost, and exhaustion
+  - **Success Means**: The agent follows the rule under maximum pressure
+- **Pattern (Mental Models)**:
+  - **Examples**: reducing-complexity, information-hiding
+  - **Test With**: Recognition scenarios, application scenarios, and counter-examples of when not to apply it
+  - **Success Means**: The agent identifies when and how to apply the pattern
+- **Reference (Documentation and APIs)**:
+  - **Examples**: API documentation, command references, library guides
+  - **Test With**: Retrieval scenarios, application scenarios, and gap tests for common use cases
+  - **Success Means**: The agent finds and correctly applies the information
+- **Technique (How-To Guides)**:
+  - **Examples**: condition-based-waiting, root-cause-tracing, defensive-programming
+  - **Test With**: Application scenarios, variation scenarios for edge cases, and missing-information tests for gaps in the steps
+  - **Success Means**: The agent applies the technique to a new scenario
 
 For a discipline skill, identify each rationalization the tests surface and add an explicit counter to it.
 
@@ -95,12 +103,18 @@ For a discipline skill, identify each rationalization the tests surface and add 
 
 Classify the baseline failure before writing guidance, because the form that bulletproofs one failure type measurably backfires on another:
 
-| Baseline Failure                                                                         | Right Form                                                                                                           | Wrong Form                                          |
-| ---------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
-| Behavior should depend on a condition                                                    | Conditional keyed to an observable predicate ("if the brief exists, reference it")                                   | Unconditional rule + exemption clauses              |
-| Complies, but output has the wrong shape (bloated prompt, buried verdict, restated spec) | Positive recipe or contract: state what the output is, its parts, in order                                           | Prohibition list ("don't restate", "never narrate") |
-| Omits a required element from something they already produce                             | Structural: a required field or slot in the template they fill in                                                    | Prose reminders near the template                   |
-| Skips or violates a rule under pressure (knows better, does it anyway)                   | Prohibition + rationalization table + red flags (see [`references/bulletproofing.md`](references/bulletproofing.md)) | Soft guidance ("prefer...", "consider...")          |
+- Behavior should depend on a condition:
+  - **Right Form**: Conditional keyed to an observable predicate ("if the brief exists, reference it")
+  - **Wrong Form**: Unconditional rule + exemption clauses
+- Complies, but output has the wrong shape (bloated prompt, buried verdict, restated spec):
+  - **Right Form**: Positive recipe or contract: state what the output is, its parts, in order
+  - **Wrong Form**: Prohibition list ("don't restate", "never narrate")
+- Omits a required element from something they already produce:
+  - **Right Form**: Structural: a required field or slot in the template they fill in
+  - **Wrong Form**: Prose reminders near the template
+- Skips or violates a rule under pressure (knows better, does it anyway):
+  - **Right Form**: Prohibition + rationalization table + red flags (see [`references/bulletproofing.md`](references/bulletproofing.md))
+  - **Wrong Form**: Soft guidance ("prefer...", "consider...")
 
 Prohibitions backfire on shaping problems because, under a competing incentive such as "make the prompt self-contained", agents negotiate with "don't X". In head-to-head wording tests on dispatch-prompt guidance, the prohibition arm produced clearly more of the unwanted content than the recipe arm, with fully separated distributions, and trended worse than even the no-guidance control. Micro-test your own case rather than assuming, but never reach for the prohibition by default; a recipe leaves nothing to negotiate, because the output either matches the stated shape or it doesn't. Whichever form you pick, follow these rules:
 
@@ -128,11 +142,15 @@ All skills share 1 flat, searchable namespace, with 1 folder per skill:
 
 Keep principles, concepts, code patterns under 50 lines, and everything else inline in `SKILL.md`, and add a supporting file only when the skill needs one:
 
-| Layout               | Use When                                                              | Example                                                                                                                                                                |
-| -------------------- | --------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Self-contained       | All content fits, with no heavy reference                             | `defense-in-depth`, with everything in `SKILL.md`                                                                                                                      |
-| With heavy reference | Reference material is over 100 lines, such as API docs or full syntax | `pptx`, with the overview and workflows in `SKILL.md`, 600 lines of API reference in `pptxgenjs.md`, 500 lines of XML structure in `ooxml.md`, and tools in `scripts/` |
-| With a reusable tool | The tool is reusable code, such as scripts, utilities, or templates   | `condition-based-waiting`, with the overview and patterns in `SKILL.md` and working helpers to adapt in `example.ts`                                                   |
+- **Self-Contained**:
+  - **Use When**: All content fits, with no heavy reference
+  - **Example**: `defense-in-depth`, with everything in `SKILL.md`
+- **With Heavy Reference**:
+  - **Use When**: Reference material is over 100 lines, such as API docs or full syntax
+  - **Example**: `pptx`, with the overview and workflows in `SKILL.md`, 600 lines of API reference in `pptxgenjs.md`, 500 lines of XML structure in `ooxml.md`, and tools in `scripts/`
+- **With a Reusable Tool**:
+  - **Use When**: The tool is reusable code, such as scripts, utilities, or templates
+  - **Example**: `condition-based-waiting`, with the overview and patterns in `SKILL.md` and working helpers to adapt in `example.ts`
 
 Invoke bundled scripts through their interpreter in the prose, as in `bash scripts/tool.sh` or `node scripts/tool.js`, never by bare path, because some plugin packagers strip executable bits and a bare `scripts/tool.sh` then fails with `Permission denied`.
 
@@ -152,12 +170,18 @@ A good example is complete and runnable, comes from a real scenario, shows the p
 
 These patterns make a skill harder to find, read, or reuse:
 
-| Anti-Pattern            | Example                                                      | Why It Fails                         |
-| ----------------------- | ------------------------------------------------------------ | ------------------------------------ |
-| Code in flowcharts      | `step1 [label="import fs"]; step2 [label="read file"];`      | Can't copy-paste, hard to read       |
-| Generic labels          | helper1, helper2, step3, pattern4                            | Labels should have semantic meaning  |
-| Multi-language dilution | example-js.js, example-py.py, example-go.go                  | Mediocre quality, maintenance burden |
-| Narrative example       | "In session 2025-10-03, we found empty projectDir caused..." | Too specific, not reusable           |
+- **Code in Flowcharts**:
+  - **Example**: `step1 [label="import fs"]; step2 [label="read file"];`
+  - **Why It Fails**: Can't copy-paste, hard to read
+- **Generic Labels**:
+  - **Example**: helper1, helper2, step3, pattern4
+  - **Why It Fails**: Labels should have semantic meaning
+- **Multi-Language Dilution**:
+  - **Example**: example-js.js, example-py.py, example-go.go
+  - **Why It Fails**: Mediocre quality, maintenance burden
+- **Narrative Example**:
+  - **Example**: "In session 2025-10-03, we found empty projectDir caused..."
+  - **Why It Fails**: Too specific, not reusable
 
 ## Deploying a Skill
 
