@@ -5,7 +5,7 @@ description: Use whenever committing, amending, squashing, or drafting a commit 
 
 # Committing
 
-A commit message is one [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) line and nothing else:
+A commit message is 1 [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) line and nothing else:
 
 ```text
 <type>(<scope>)?: <subject>
@@ -17,7 +17,7 @@ A commit message is one [Conventional Commits](https://www.conventionalcommits.o
 | `<subject>` | Imperative mood, lowercase, and no trailing period            |
 | `<type>`    | Picks the release from the table below                        |
 
-The subject is the whole message: no body, no footer, no trailers, and the line stays under 72 characters, type included. One concern per commit — split by concern rather than by file, even when the work was a single task.
+The subject is the whole message, no body, no footer, no trailers, and the line stays under 72 characters, type included. 1 concern per commit: split by concern rather than by file, even when the work was a single task.
 
 ## Scopes Come From the Repository
 
@@ -29,6 +29,8 @@ git log --oneline -30    # the scopes and phrasing this repository actually uses
 
 ## Types and Releases
 
+The type picks the release a commit publishes:
+
 | Type                                                       | Release |
 | ---------------------------------------------------------- | ------- |
 | `feat!`, `fix!` (any type with `!`)                        | major   |
@@ -37,7 +39,7 @@ git log --oneline -30    # the scopes and phrasing this repository actually uses
 | `chore`, `ci`, `docs`, `perf`, `refactor`, `style`, `test` | none    |
 
 > [!important]
-> In a repository running Semantic Release or a similar tool, a careless type publishes a version. Check for `release.config.*`, `.releaserc*`, or a release workflow before picking one. Never use a `BREAKING CHANGE:` footer — it would need a body.
+> In a repository running Semantic Release or a similar tool, a careless type publishes a version. Check for `release.config.*`, `.releaserc*`, or a release workflow before picking one. Never use a `BREAKING CHANGE:` footer, which would need a body.
 
 > [!important]
 > A major version is a human's call. Prompt before wiring the `!`.
@@ -52,6 +54,8 @@ fix: stop scalar exemption from leaking into arrays
 
 ## Before Committing
 
+A commit is checked before it is made, not after:
+
 - **Commit When Called**: Commit whenever a user, agent, skill, or plugin calls for one, without waiting for a separate request
 - **Let the Hook Run**: A failure means fixing the code, not passing `--no-verify`
 - **Stage Deliberately**: `git add -A` sweeps in unrelated work, so read `git status` first and never stage generated output
@@ -59,8 +63,10 @@ fix: stop scalar exemption from leaking into arrays
 
 ## Red Flags
 
+Each thought below is a reason to stop and fix the commit:
+
 - **"This needs a body to explain it"**: The subject is the whole message. A change needing paragraphs is usually several commits
-- **"I'll use `feat` — it's new code"**: `feat` publishes a minor version. Ask what the change does for a user, not how much code it touched
-- **"These edits are all one task"**: One task is not one concern. Split by concern
+- **"I'll use `feat`, it's new code"**: `feat` publishes a minor version. Ask what the change does for a user, not how much code it touched
+- **"These edits are all 1 task"**: 1 task is not 1 concern. Split by concern
 - **"The hook is wrong, I'll skip it"**: `--no-verify` hides a failure that lands on someone else. Fix the code
 - **"I'll add a trailer for attribution"**: No trailers. The line is the message
