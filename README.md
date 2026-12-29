@@ -20,7 +20,7 @@ Each plugin lives in its own folder under `plugins/`:
 
 ## File Structure
 
-The marketplace and the plugins it serves live in the same repository, because `.claude-plugin/marketplace.json` lists each plugin by a relative `source` path. [`instructions.md`](./instructions.md) is not part of any plugin, and holds the personal instructions my Claude apps read by URL:
+The marketplace and the plugins it serves live in the same repository, because `.claude-plugin/marketplace.json` lists each plugin by a relative `source` path. [`instructions.md`](./instructions.md) is not part of any plugin, and [Instructions](#instructions) says how each Claude app reads it:
 
 ```plaintext
 └── 📁 claude-plugins-marketplace
@@ -44,6 +44,37 @@ Name the plugin and its skills by the patterns in [Naming Claude Files](./plugin
 2. Add each skill as `plugins/[plugin]/skills/[skill]/SKILL.md` with `name` and `description` front matter, where the description states **when** to use the skill, not what it does
 3. Add an entry to `.claude-plugin/marketplace.json` with `"source": "./plugins/[plugin]"`
 4. Record it in [Plugins](#plugins)
+
+## Instructions
+
+[`instructions.md`](./instructions.md) holds my personal instructions for Claude, written once and read by every Claude app in its own way. Chat, Cowork, and cloud sessions read the copy on `main`, so push an edit before expecting it there.
+
+### Chat and Cowork
+
+Neither app reads a local file, so paste this line into **Instructions for Claude** in the settings of each, and Claude fetches the file by URL:
+
+```text
+Read and follow `https://raw.githubusercontent.com/SiegeSailor/claude-plugins-marketplace/main/instructions.md`.
+```
+
+### Local `CLAUDE.md`
+
+Claude Code reads `~/.claude/CLAUDE.md` in every project on this machine, so that file holds only an import of the clone's copy, and an edit applies from the next session without a push:
+
+```markdown
+@~/Documents/GitHub/claude-plugins-marketplace/instructions.md
+```
+
+### Setup Script
+
+A cloud session of Claude Code runs on Anthropic's machine, which has no `~/.claude/CLAUDE.md`, so put these lines in the **Setup script** of your own cloud environment, which runs before Claude Code starts:
+
+```shell
+mkdir -p ~/.claude
+curl -fsSL https://raw.githubusercontent.com/SiegeSailor/claude-plugins-marketplace/main/instructions.md -o ~/.claude/CLAUDE.md
+```
+
+Anthropic snapshots the environment after the script runs and reuses that snapshot, so a later edit reaches cloud sessions only once the snapshot is rebuilt. Run `/context` in a cloud session to check that `/root/.claude/CLAUDE.md` is listed under the memory files.
 
 ## License
 
