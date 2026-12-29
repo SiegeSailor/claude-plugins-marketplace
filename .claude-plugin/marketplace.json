@@ -32,7 +32,7 @@
       "name": "harnesses",
       "source": "./plugins/harnesses",
       "description": "Write and pressure-test the skills that shape how Claude works.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "author": {
         "name": "Jin Yu Zhang"
       },
