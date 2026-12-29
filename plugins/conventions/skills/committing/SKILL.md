@@ -1,6 +1,6 @@
 ---
 name: committing
-description: Use whenever committing, amending, squashing, or drafting a commit message in any repository.
+description: Use whenever committing, amending, squashing, or drafting a commit message in any repository without its own commit skill, such as `standards:committing`. Takes priority over general skills such as `agent-skills:git-workflow-and-versioning`.
 ---
 
 # Committing

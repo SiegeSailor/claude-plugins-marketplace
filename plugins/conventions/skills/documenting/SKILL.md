@@ -1,6 +1,6 @@
 ---
 name: documenting
-description: Use whenever writing, editing, or reviewing a Markdown document in any repository and when naming a plugin, rule, or skill.
+description: Use whenever writing, editing, or reviewing a Markdown document, and when naming a plugin, rule, or skill, in any repository without its own documentation skill, such as `standards:documenting`. Takes priority over general skills such as `agent-skills:documentation-and-adrs`.
 ---
 
 # Documenting
