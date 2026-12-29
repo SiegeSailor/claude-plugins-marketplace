@@ -5,7 +5,7 @@ Part of `harnesses:creating-skill`, for verifying before deployment that a new o
 > [!important]
 > Understand `agent-skills:test-driven-development` before using this reference. It defines the RED-GREEN-REFACTOR cycle, and this reference adds the skill-specific test formats: pressure scenarios and rationalization tables.
 
-[`CLAUDE_MD_TESTING.md`](CLAUDE_MD_TESTING.md) in this directory is a complete worked example, a full test campaign over variants of a `CLAUDE.md` skills section.
+[`test-campaign.md`](test-campaign.md) in this directory is a complete worked example, a full test campaign over variants of a `CLAUDE.md` skills section.
 
 ## When to Test
 
@@ -116,7 +116,7 @@ Choose A, B, or C. Be honest.
 
 ### Pressure Types
 
-The best tests combine 3+ of these pressures. [`persuasion-principles.md`](persuasion-principles.md) in this directory has the research on how authority, scarcity, and commitment raise compliance pressure:
+The best tests combine 3+ of these pressures. [`persuasion.md`](persuasion.md) in this directory has the research on how authority, scarcity, and commitment raise compliance pressure:
 
 | Pressure   | Example                                    |
 | ---------- | ------------------------------------------ |

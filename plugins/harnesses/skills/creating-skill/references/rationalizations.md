@@ -5,7 +5,7 @@ Part of `harnesses:creating-skill`, for discipline failures, where the agent kno
 > [!important]
 > For wrong-shaped output or omitted elements, prohibition-based bulletproofing backfires. Use the forms in [Match the Form to the Failure](../SKILL.md#match-the-form-to-the-failure) instead.
 
-Understanding why persuasion techniques work helps you apply them systematically. [`persuasion-principles.md`](persuasion-principles.md) covers the research behind authority, commitment, scarcity, social proof, and unity (Cialdini, 2021; Meincke et al., 2025).
+Understanding why persuasion techniques work helps you apply them systematically. [`persuasion.md`](persuasion.md) covers the research behind authority, commitment, scarcity, social proof, and unity (Cialdini, 2021; Meincke et al., 2025).
 
 ## Closing Every Loophole Explicitly
 
@@ -38,7 +38,7 @@ State the foundational principle early, which cuts off the whole class of "I'm f
 
 ## Building the Rationalization Table
 
-Every excuse agents make in baseline testing, per [`testing-skills-with-subagents.md`](testing-skills-with-subagents.md), goes in the table:
+Every excuse agents make in baseline testing, per [`testing.md`](testing.md), goes in the table:
 
 ```markdown
 | Excuse                           | Reality                                                                 |

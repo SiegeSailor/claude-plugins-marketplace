@@ -10,7 +10,7 @@ Writing a skill is test-driven development applied to process documentation: wri
 > [!important]
 > Understand `agent-skills:test-driven-development` before using this skill. It defines the RED-GREEN-REFACTOR cycle that this skill adapts to documentation.
 
-Personal skills live in the runtime's skills directory, `~/.claude/skills/` on Claude Code, and Codex, Copilot CLI, and Gemini CLI also read `~/.agents/skills/`. This skill complements Anthropic's official authoring guidance in [`references/anthropic-best-practices.md`](references/anthropic-best-practices.md).
+Personal skills live in the runtime's skills directory, `~/.claude/skills/` on Claude Code, and Codex, Copilot CLI, and Gemini CLI also read `~/.agents/skills/`. This skill complements Anthropic's official authoring guidance in [`references/best-practices.md`](references/best-practices.md).
 
 ## What a Skill Is
 
@@ -64,7 +64,7 @@ Follow the TDD cycle in order for every skill:
 2. GREEN: Write the skill against those specific rationalizations, with no extra content for hypothetical cases, then run the same scenarios with the skill until the agent complies
 3. REFACTOR: When the agent finds a new rationalization, add an explicit counter and test again until the skill holds
 
-The full method, covering pressure scenarios, pressure types, plugging holes, and meta-testing, is in [`references/testing-skills-with-subagents.md`](references/testing-skills-with-subagents.md).
+The full method, covering pressure scenarios, pressure types, plugging holes, and meta-testing, is in [`references/testing.md`](references/testing.md).
 
 ### Micro-Testing Wording
 
@@ -113,7 +113,7 @@ Classify the baseline failure before writing guidance, because the form that bul
   - **Right Form**: Structural: a required field or slot in the template they fill in
   - **Wrong Form**: Prose reminders near the template
 - Skips or violates a rule under pressure (knows better, does it anyway):
-  - **Right Form**: Prohibition + rationalization table + red flags (see [`references/bulletproofing.md`](references/bulletproofing.md))
+  - **Right Form**: Prohibition + rationalization table + red flags (see [`references/rationalizations.md`](references/rationalizations.md))
   - **Wrong Form**: Soft guidance ("prefer...", "consider...")
 
 Prohibitions backfire on shaping problems because, under a competing incentive such as "make the prompt self-contained", agents negotiate with "don't X". In head-to-head wording tests on dispatch-prompt guidance, the prohibition arm produced clearly more of the unwanted content than the recipe arm, with fully separated distributions, and trended worse than even the no-guidance control. Micro-test your own case rather than assuming, but never reach for the prohibition by default; a recipe leaves nothing to negotiate, because the output either matches the stated shape or it doesn't. Whichever form you pick, follow these rules:
@@ -121,7 +121,7 @@ Prohibitions backfire on shaping problems because, under a competing incentive s
 - **Exemption Clauses Don't Scope**: "This limit doesn't apply to code blocks" still suppresses code blocks. If part of the output must be exempt, restructure so the rule can't reach it
 - **No Nuance Clauses**: "Don't X unless it matters" reopens the negotiation, and appending a single nuance clause to a winning recipe took it from consistent to noisy in the same wording tests. Express a real exception as its own conditional on an observable predicate
 
-When the baseline failure is a discipline failure, read [`references/bulletproofing.md`](references/bulletproofing.md) before writing the guidance: closing loopholes, the spirit-vs-letter line, the rationalization table, and the red flags list.
+When the baseline failure is a discipline failure, read [`references/rationalizations.md`](references/rationalizations.md) before writing the guidance: closing loopholes, the spirit-vs-letter line, the rationalization table, and the red flags list.
 
 ## Writing SKILL.md
 
