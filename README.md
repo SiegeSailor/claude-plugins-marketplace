@@ -20,12 +20,13 @@ Each plugin lives in its own folder under `plugins/`:
 
 ## File Structure
 
-The marketplace and the plugins it serves live in the same repository, because `.claude-plugin/marketplace.json` lists each plugin by a relative `source` path:
+The marketplace and the plugins it serves live in the same repository, because `.claude-plugin/marketplace.json` lists each plugin by a relative `source` path. [`instructions.md`](./instructions.md) is not part of any plugin, and holds the personal instructions my Claude apps read by URL:
 
 ```plaintext
 └── 📁 claude-plugins-marketplace
     └── 📁 .claude-plugin
         ├── marketplace.json
+    ├── instructions.md
     └── 📁 plugins
         └── 📁 [plugin]
             └── 📁 .claude-plugin
