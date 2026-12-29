@@ -15,6 +15,7 @@
     "conventional-commits",
     "semantic-release",
     "documentation",
-    "markdown"
+    "markdown",
+    "scripts"
   ]
 }
