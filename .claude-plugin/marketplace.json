@@ -12,7 +12,7 @@
       "name": "conventions",
       "source": "./plugins/conventions",
       "description": "Follow shared conventions for best practices in a human-readable way.",
-      "version": "2.0.1",
+      "version": "2.0.2",
       "author": {
         "name": "Jin Yu Zhang"
       },
