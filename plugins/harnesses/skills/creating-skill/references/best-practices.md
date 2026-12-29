@@ -1,10 +1,24 @@
 # Skill Authoring Best Practices
 
-> Learn how to write effective Skills that agents can discover and use successfully.
-
-Good Skills are concise, well-structured, and tested with real usage. This guide provides practical authoring decisions to help you write Skills that agents can discover and use effectively.
+Part of `harnesses:creating-skill`, for Anthropic's official guidance on writing Skills that agents can discover and use successfully. Good Skills are concise, well-structured, and tested with real usage. This guide provides practical authoring decisions to help you write Skills that agents can discover and use effectively.
 
 For conceptual background on how Skills work, see the [Skills overview](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview).
+
+## Contents
+
+The guide covers these topics, in this order:
+
+- [Core Principles](#core-principles)
+- [Skill Structure](#skill-structure)
+- [Workflows and Feedback Loops](#workflows-and-feedback-loops)
+- [Content Guidelines](#content-guidelines)
+- [Common Patterns](#common-patterns)
+- [Evaluation and Iteration](#evaluation-and-iteration)
+- [Anti-Patterns to Avoid](#anti-patterns-to-avoid)
+- [Advanced: Skills with Executable Code](#advanced-skills-with-executable-code)
+- [Technical Notes](#technical-notes)
+- [Checklist for Effective Skills](#checklist-for-effective-skills)
+- [Next Steps](#next-steps)
 
 ## Core Principles
 

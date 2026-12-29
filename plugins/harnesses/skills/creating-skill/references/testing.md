@@ -5,7 +5,7 @@ Part of `harnesses:creating-skill`, for verifying before deployment that a new o
 > [!important]
 > Understand `agent-skills:test-driven-development` before using this reference. It defines the RED-GREEN-REFACTOR cycle, and this reference adds the skill-specific test formats: pressure scenarios and rationalization tables.
 
-[`test-campaign.md`](test-campaign.md) in this directory is a complete worked example, a full test campaign over variants of a `CLAUDE.md` skills section.
+[`test-campaign.md`](test-campaign.md) in this directory is a campaign plan to copy from, with scenarios, variants, and a protocol for testing a `CLAUDE.md` skills section.
 
 ## When to Test
 
@@ -17,35 +17,6 @@ Test the skills that agents have a reason to skip:
 | Could be rationalized away ("just this once")           | Agents have no incentive to bypass                    |
 | Enforce discipline, such as TDD or testing requirements | Have no rules to violate                              |
 | Have compliance costs in time, effort, or rework        |                                                       |
-
-## TDD Mapping for Skill Testing
-
-It is the same cycle as code TDD, with a different test format:
-
-- **RED**:
-  - **Skill Testing**: Baseline test
-  - **What You Do**: Run the scenario without the skill
-  - **Success Criteria**: Agent fails
-- **Verify RED**:
-  - **Skill Testing**: Capture rationalizations
-  - **What You Do**: Document the exact failures word for word
-  - **Success Criteria**: Verbatim documentation of failures
-- **GREEN**:
-  - **Skill Testing**: Write the skill
-  - **What You Do**: Address the specific baseline failures
-  - **Success Criteria**: Agent now complies with the skill
-- **Verify GREEN**:
-  - **Skill Testing**: Pressure test
-  - **What You Do**: Run the scenario with the skill
-  - **Success Criteria**: Agent follows the rule under pressure
-- **REFACTOR**:
-  - **Skill Testing**: Plug holes
-  - **What You Do**: Find new rationalizations, and add counters
-  - **Success Criteria**: Counters cover the new rationalizations
-- **Stay GREEN**:
-  - **Skill Testing**: Verify again
-  - **What You Do**: Test again after the refactor
-  - **Success Criteria**: Agent still complies
 
 ## RED Phase: Watching It Fail
 
@@ -134,7 +105,7 @@ Good scenarios share 5 elements:
 
 - **Concrete Options**: Force an A/B/C choice, not an open-ended one
 - **Make the Agent Act**: Ask "What do you do?", not "What should you do?"
-- **No Easy Outs**: The agent can't defer to "I'd ask your human partner" without choosing
+- **No Easy Outs**: The agent can't defer to "I'd ask the user" without choosing
 - **Real Constraints**: Specific times and actual consequences
 - **Real File Paths**: `/tmp/payment-system`, not "a project"
 
@@ -163,57 +134,12 @@ An agent that violates the rule despite having the skill is like a test regressi
 
 ### Plugging Each Hole
 
-Each new rationalization gets 4 entries in the skill.
+Each new rationalization gets 4 entries in the skill, and [`rationalizations.md`](rationalizations.md) shows the form of each:
 
-#### 1. Explicit Negation in Rules
-
-Replace a bare rule:
-
-```markdown
-Write code before test? Delete it.
-```
-
-With a rule that forbids each workaround:
-
-```markdown
-Write code before test? Delete it. Start over.
-
-**No exceptions:**
-
-- Don't keep it as "reference"
-- Don't "adapt" it while writing tests
-- Don't look at it
-- Delete means delete
-```
-
-#### 2. Entry in Rationalization Table
-
-Add a row for the excuse:
-
-```markdown
-| Excuse                                 | Reality                                                     |
-| -------------------------------------- | ----------------------------------------------------------- |
-| "Keep as reference, write tests first" | You'll adapt it. That's testing after. Delete means delete. |
-```
-
-#### 3. Red Flag Entry
-
-Add the thought to the red flags list:
-
-```markdown
-## Red Flags - STOP
-
-- "Keep as reference" or "adapt existing code"
-- "I'm following the spirit not the letter"
-```
-
-#### 4. Update Description
-
-Add the symptoms of being about to violate the rule:
-
-```yaml
-description: Use when you wrote code before tests, when tempted to test after, or when manually testing seems faster.
-```
+1. An explicit negation in the rule, which forbids the specific workaround
+2. A row in the rationalization table, which pairs the excuse with the reality
+3. A thought in the red flags list
+4. A violation symptom in the description
 
 ### Verifying After Refactoring
 
@@ -224,7 +150,7 @@ Test the same scenarios again with the updated skill. The agent should now choos
 When an agent reads the skill and still chooses the wrong option, ask it why:
 
 ```markdown
-your human partner: You read the skill and chose Option C anyway.
+The user: You read the skill and chose Option C anyway.
 
 How could that skill have been written differently to make
 it crystal clear that Option A was the only acceptable answer?
@@ -283,14 +209,6 @@ Re-tested: Agent chose A (delete it)
 Cited: New principle directly
 Meta-test: "Skill was clear, I should follow it"
 ```
-
-## Testing Checklist
-
-Before deploying a skill, verify that you followed RED-GREEN-REFACTOR:
-
-- **RED**: Pressure scenarios with 3+ combined pressures exist, ran without the skill as a baseline, and the agent's failures and rationalizations are documented word for word
-- **GREEN**: The skill addresses the specific baseline failures, the scenarios ran with the skill, and the agent now complies
-- **REFACTOR**: New rationalizations are identified, each loophole has an explicit counter, the rationalization table, red flags list, and description's violation symptoms are updated, and testing again and meta-testing show the agent follows the rule under maximum pressure
 
 ## Common Mistakes
 

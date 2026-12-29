@@ -31,7 +31,7 @@ Everything else reads better in plain Markdown, and no flowchart uses labels wit
 
 ## Rendering Flowcharts
 
-To show a skill's flowcharts to your human partner, render them to SVG with [`render-graphs.js`](../scripts/render-graphs.js) from the `creating-skill` folder:
+To show a skill's flowcharts to the user, render them to SVG with [`render-graphs.js`](../scripts/render-graphs.js) from the `creating-skill` folder:
 
 ```shell
 node scripts/render-graphs.js ../some-skill           # Each diagram separately

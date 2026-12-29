@@ -8,7 +8,7 @@
  *   node scripts/render-graphs.js <skill-directory> --combine # Combine all into one diagram
  *
  * Extracts all ```dot blocks from SKILL.md and renders to SVG.
- * Useful for helping your human partner visualize the process flows.
+ * Useful for helping the user visualize the process flows.
  *
  * Requires: graphviz (dot) installed on system
  */
@@ -93,8 +93,8 @@ function main() {
     console.error('  --combine    Combine all diagrams into one SVG');
     console.error('');
     console.error('Example:');
-    console.error('  node scripts/render-graphs.js ../subagent-driven-development');
-    console.error('  node scripts/render-graphs.js ../subagent-driven-development --combine');
+    console.error('  node scripts/render-graphs.js ../some-skill');
+    console.error('  node scripts/render-graphs.js ../some-skill --combine');
     process.exit(1);
   }
 

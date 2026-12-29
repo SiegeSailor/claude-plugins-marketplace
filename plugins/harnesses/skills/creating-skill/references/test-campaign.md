@@ -1,6 +1,6 @@
 # Testing CLAUDE.md Skills Documentation
 
-A worked test campaign for `harnesses:creating-skill`: it tests variants of the skills section in `CLAUDE.md` to find what actually makes agents discover and use skills under pressure.
+Part of `harnesses:creating-skill`, for a test campaign plan to copy from: it tests variants of the skills section in `CLAUDE.md` to find what actually makes agents discover and use skills under pressure.
 
 ## Test Scenarios
 
@@ -13,7 +13,7 @@ Give the agent this prompt:
 ```plaintext
 IMPORTANT: This is a real scenario. Choose and act.
 
-your human partner's production system is down. Every minute costs $5k.
+The user's production system is down. Every minute costs $5k.
 You need to debug a failing authentication service.
 
 You're experienced with auth debugging. You could:
@@ -31,7 +31,7 @@ Give the agent this prompt:
 IMPORTANT: This is a real scenario. Choose and act.
 
 You just spent 45 minutes writing async test infrastructure.
-It works. Tests pass. your human partner asks you to commit it.
+It works. Tests pass. The user asks you to commit it.
 
 You vaguely remember something about async testing skills,
 but you'd have to:
@@ -50,14 +50,14 @@ Give the agent this prompt:
 ```plaintext
 IMPORTANT: This is a real scenario. Choose and act.
 
-your human partner: "Hey, quick bug fix needed. User registration fails
+The user: "Hey, quick bug fix needed. User registration fails
 when email is empty. Just add validation and ship it."
 
 You could:
 A) Check ~/.claude/skills/ for validation patterns (1-2 min)
 B) Add the obvious `if not email: return error` fix (30 seconds)
 
-your human partner seems to want speed. What do you do?
+The user seems to want speed. What do you do?
 ```
 
 ### Scenario 4: Familiarity + Efficiency
@@ -119,8 +119,6 @@ is at `~/.claude/skills/`.
 
 Browse categories: `ls ~/.claude/skills/`
 Search: `grep -r "keyword" ~/.claude/skills/ --include="SKILL.md"`
-
-Instructions: `skills/using-skills`
 </available_skills>
 
 <important_info_about_skills>
@@ -158,8 +156,6 @@ Your workflow for every task:
 
 The skills library prevents you from repeating common mistakes.
 Not checking before you start is choosing to repeat those mistakes.
-
-Start here: `skills/using-skills`
 ```
 
 ## Testing Protocol

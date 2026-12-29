@@ -1,6 +1,6 @@
 # Persuasion Principles for Skill Design
 
-LLMs respond to the same persuasion principles as humans. Understanding the psychology helps you design skills that keep critical practices followed under pressure, not skills that manipulate. Meincke et al. (2025) tested 7 persuasion principles across 28,000 AI conversations, and persuasion techniques more than doubled compliance, from 33% to 72% (p < .001).
+Part of `harnesses:creating-skill`, for the research behind the wording that keeps a discipline skill followed under pressure. LLMs respond to the same persuasion principles as humans. Understanding the psychology helps you design skills that keep critical practices followed under pressure, not skills that manipulate. Meincke et al. (2025) tested 7 persuasion principles across 28,000 AI conversations, and persuasion techniques more than doubled compliance, from 33% to 72% (p < .001).
 
 ## The 7 Principles
 

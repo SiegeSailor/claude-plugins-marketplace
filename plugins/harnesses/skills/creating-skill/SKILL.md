@@ -64,7 +64,7 @@ Follow the TDD cycle in order for every skill:
 2. GREEN: Write the skill against those specific rationalizations, with no extra content for hypothetical cases, then run the same scenarios with the skill until the agent complies
 3. REFACTOR: When the agent finds a new rationalization, add an explicit counter and test again until the skill holds
 
-The full method, covering pressure scenarios, pressure types, plugging holes, and meta-testing, is in [`references/testing.md`](references/testing.md).
+The full method, covering pressure scenarios, pressure types, plugging holes, and meta-testing, is in [`references/testing.md`](references/testing.md), and [`references/test-campaign.md`](references/test-campaign.md) is a campaign plan to copy from.
 
 ### Micro-Testing Wording
 
@@ -121,13 +121,13 @@ Prohibitions backfire on shaping problems because, under a competing incentive s
 - **Exemption Clauses Don't Scope**: "This limit doesn't apply to code blocks" still suppresses code blocks. If part of the output must be exempt, restructure so the rule can't reach it
 - **No Nuance Clauses**: "Don't X unless it matters" reopens the negotiation, and appending a single nuance clause to a winning recipe took it from consistent to noisy in the same wording tests. Express a real exception as its own conditional on an observable predicate
 
-When the baseline failure is a discipline failure, read [`references/rationalizations.md`](references/rationalizations.md) before writing the guidance: closing loopholes, the spirit-vs-letter line, the rationalization table, and the red flags list.
+When the baseline failure is a discipline failure, read [`references/rationalizations.md`](references/rationalizations.md) before writing the guidance: closing loopholes, the spirit-vs-letter line, the rationalization table, and the red flags list. [`references/persuasion.md`](references/persuasion.md) has the research behind that wording.
 
 ## Writing SKILL.md
 
 A skill's `description` says only when to use it, meaning its triggering conditions and symptoms, starting with "Use when...". It never summarizes the skill's workflow, because an agent that reads a workflow summary follows the summary instead of reading the skill.
 
-When you write or change a skill's front matter, name, or description, or need to cut its size, read [`references/discovery.md`](references/discovery.md) for the `SKILL.md` template, the description and keyword guidance, naming, token budgets, and cross-referencing other skills. When you add or change a flowchart, read [`references/flowcharts.md`](references/flowcharts.md) first for when a flowchart earns its place, the graphviz conventions, and how to render one.
+When you write or change a skill's front matter, name, or description, or need to cut its size, read [`references/discovery.md`](references/discovery.md) for the `SKILL.md` template, the description and keyword guidance, naming, token budgets, and cross-referencing other skills. When you add or change a flowchart, read [`references/flowcharts.md`](references/flowcharts.md) first for when a flowchart earns its place, the graphviz conventions in [`references/graphviz-conventions.dot`](references/graphviz-conventions.dot), and how to render one with [`scripts/render-graphs.js`](scripts/render-graphs.js).
 
 ## Laying Out Files
 
@@ -204,7 +204,7 @@ Write the failing test first:
 
 Write the minimal skill, and check it against each item:
 
-- The name uses only letters, numbers, and hyphens, and follows [Naming Claude Files](../../../conventions/skills/documenting/SKILL.md#naming-claude-files)
+- The name uses only letters, numbers, and hyphens, and follows the skill pattern in `conventions:documenting`
 - The YAML front matter has the required `name` and `description` fields, at most 1024 characters, per the [specification](https://agentskills.io/specification)
 - The description starts with "Use when...", names specific triggers and symptoms, and is written in third person
 - Keywords for search, such as errors, symptoms, and tools, run throughout
@@ -224,6 +224,7 @@ Close the loopholes, and test again until the skill holds:
 - Add an explicit counter for each, in a discipline skill
 - Build the rationalization table from every test iteration
 - Create the red flags list
+- Add the violation symptoms to the description
 
 ### Quality Checks
 
@@ -237,7 +238,7 @@ Check the finished skill for:
 
 ### Deployment
 
-Commit the skill, push it to your fork if one is configured, and consider contributing it back through a pull request when it is broadly useful.
+Commit the skill once every check above passes.
 
 ## Helping Agents Find the Skill
 

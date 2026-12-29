@@ -94,7 +94,7 @@ Use the words an agent would search for:
 
 ### Descriptive Naming
 
-Name a skill by the action it teaches or its core insight, in active voice with the verb first, following the pattern in [Naming Claude Files](../../../../conventions/skills/documenting/SKILL.md#naming-claude-files). A gerund describes the action you're taking, so it works well for processes:
+Name a skill by the action it teaches or its core insight, in active voice with the verb first, following the skill pattern in `conventions:documenting`. A gerund describes the action you're taking, so it works well for processes:
 
 | Good                      | Instead Of                   |
 | ------------------------- | ---------------------------- |
@@ -156,13 +156,13 @@ Cut an example to the words that carry it:
 ```markdown
 # Bad: Verbose example (42 words)
 
-your human partner: "How did we handle authentication errors in React Router before?"
+User: "How did we handle authentication errors in React Router before?"
 You: I'll search past conversations for React Router authentication patterns.
 [Dispatch subagent with search query: "React Router authentication error handling 401"]
 
 # Good: Minimal example (20 words)
 
-Partner: "How did we handle auth errors in React Router?"
+User: "How did we handle auth errors in React Router?"
 You: Searching...
 [Dispatch subagent → synthesis]
 ```
