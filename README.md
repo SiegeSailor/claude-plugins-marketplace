@@ -54,7 +54,7 @@ Name the plugin and its skills by the patterns in [Naming Claude Files](./plugin
 Neither app reads a local file, so paste this line into **Instructions for Claude** in the settings of each, and Claude fetches the file by URL:
 
 ```text
-Read and follow `https://raw.githubusercontent.com/SiegeSailor/claude-plugins-marketplace/main/instructions.md`.
+Read and follow `https://raw.githubusercontent.com/SiegeSailor/claude-plugins-marketplace/main/instructions.md`. If the web fetch tool fails, use curl in the shell.
 ```
 
 ### Local `CLAUDE.md`
